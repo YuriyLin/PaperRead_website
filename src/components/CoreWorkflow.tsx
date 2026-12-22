@@ -23,6 +23,8 @@ const STAGE_FEATURE_DEMOS: Record<
       src: string;
       captionZh: string;
       captionEn: string;
+      fit?: 'cover' | 'contain';
+      darkBg?: boolean;
     }>;
   }>
 > = {
@@ -45,6 +47,13 @@ const STAGE_FEATURE_DEMOS: Record<
       captionZh: '漸進式閱讀路徑：串聯引用關係與建議閱讀順序，並附推薦理由',
       captionEn: 'Progressive reading path connects citation chains and recommended reading order',
     },
+    {
+      src: `${import.meta.env.BASE_URL}assets/aistudio/image_749208df.png`,
+      captionZh:
+        '文末參考文獻一鍵入庫與本地引用樹：左側抽屜展開本地引用樹，並整合 Crossref／arXiv／OpenAlex／Semantic Scholar 候選論文比對與落地頁 PDF 解析，無公開 PDF 或多筆相符時可挑選候選或開啟論文頁',
+      captionEn:
+        'Citations drawer & one-click reference import: resolve DOI, arXiv & landing-page PDFs across Crossref, arXiv, OpenAlex & Semantic Scholar with multi-candidate picker and local citation trees',
+    },
   ],
   '02': [
     {
@@ -60,15 +69,15 @@ const STAGE_FEATURE_DEMOS: Record<
     },
     {
       src: `${import.meta.env.BASE_URL}assets/aistudio/image_0bdf0301.png`,
-      captionZh: '圖片自動裁切與一鍵加入側欄：內文直接顯示完整高解析圖表，右鍵或點放大鏡即可「在側欄開啟」或重新截取',
-      captionEn: 'Auto-cropped figures display inline at full resolution with one-click "Open in Side Panel" and recrop tools',
+      captionZh: '圖片自動裁切、側欄圖表與表格匯出：支援內文高解析圖表、右側側欄固定參考與圖片 PNG／表格 CSV 匯出',
+      captionEn: 'Auto-cropped figures, unified Figures & Tables dock, plus PNG image and CSV table exports',
       altViews: [
         {
-          labelZh: '內文完整顯示＋在側欄開啟',
-          labelEn: 'Inline Figure & Pin Menu',
+          labelZh: '內文顯示＋側欄開啟',
+          labelEn: 'Inline Figure & Pin',
           src: `${import.meta.env.BASE_URL}assets/aistudio/image_0bdf0301.png`,
           captionZh:
-            '圖片自動裁切並自動貼合閱讀欄寬，於內文處即可完整瀏覽，透過右鍵選單或放大鏡一鍵「在側欄開啟」與重新截取。',
+            '圖片自動裁切並貼合閱讀欄寬，於內文處即可完整瀏覽，透過右鍵選單或放大鏡一鍵「在側欄開啟」與重新截取。',
           captionEn:
             'Auto-cropped figures fit the reading column cleanly; open any figure in the right side panel or recrop directly.',
         },
@@ -80,6 +89,15 @@ const STAGE_FEATURE_DEMOS: Record<
             '將關鍵架構圖固定於右側側欄作為參考，閱讀後續章節與公式時無須來回上下捲動，並可隨時定位正文或開啟原頁 PDF。',
           captionEn:
             'Pin key architecture diagrams to the right dock while reading formulas downstream—no back-and-forth scrolling needed.',
+        },
+        {
+          labelZh: '圖表側欄與表格匯出',
+          labelEn: 'Figures & CSV Export',
+          src: `${import.meta.env.BASE_URL}assets/aistudio/image_52b284db.png`,
+          captionZh:
+            '側欄「圖表」分頁集中瀏覽所有圖表與數據表，右鍵即可複製表格、儲存 CSV 或將圖片存成 PNG，並支援一鍵定位正文與原頁 PDF。',
+          captionEn:
+            'Inspect all figures and tables in the dock with one-click jump to prose/PDF, PNG figure save, and CSV table export.',
         },
       ],
     },
@@ -107,10 +125,50 @@ const STAGE_FEATURE_DEMOS: Record<
       captionEn: 'Deep Paper Audit report with bucketed anti-truncation extraction, evidence verdicts, and Markdown export',
     },
     {
-      src: `${import.meta.env.BASE_URL}assets/aistudio/image_79231da5.png`,
+      src: `${import.meta.env.BASE_URL}assets/aistudio/image_ac7195c3.png`,
       srcEn: `${import.meta.env.BASE_URL}assets/aistudio/askAI_918778f6.png`,
-      captionZh: '附加文件問 AI 與邊讀邊問：支援附加圖表、PDF、TXT／MD 文件與自適應語言簡明回答',
-      captionEn: 'File-attached Ask AI supporting figures, PDF, TXT/MD documents and target-language concise replies',
+      captionZh:
+        '跨論文問 AI、自訂範本與附加文件：可選擇多篇論文作為參考範圍，支援圖表懸停預覽、自訂回答範本、附加檔案與閱讀位置一鍵返回',
+      captionEn:
+        'Cross-paper Ask AI with manual scope selection, hover previews on cited tables, custom prompt templates, and file attachments',
+      altViews: [
+        {
+          labelZh: '參考範圍與返回',
+          labelEn: 'Scope & Jump-Back',
+          src: `${import.meta.env.BASE_URL}assets/aistudio/image_ac7195c3.png`,
+          captionZh:
+            '問 AI 支援指定「參考範圍」（當前論文或手動選擇多篇論文）並附引文依據與「返回剛才讀的地方」按鈕，同時支援附加檔案與公式輸入。',
+          captionEn:
+            'Select single or multi-paper Reference Scope in Ask AI with source links, attachment support, and one-click return to your last scroll spot.',
+        },
+        {
+          labelZh: '引用懸停預覽',
+          labelEn: 'Hover Preview',
+          src: `${import.meta.env.BASE_URL}assets/aistudio/image_0bb465f8.png`,
+          captionZh:
+            '將游標移至 AI 回答中的表格、章節或公式交叉引用（如 表 4、第 5.4 節）即可即時懸停預覽內容，點擊直達原文核對。',
+          captionEn:
+            'Hover any figure, table, or equation reference inside AI replies for an instant preview card before clicking through.',
+        },
+        {
+          labelZh: '範本管理',
+          labelEn: 'Templates',
+          src: `${import.meta.env.BASE_URL}assets/aistudio/image_89b85156.png`,
+          captionZh:
+            '內建標準回答、簡明回答與精讀範本，並可針對個別對話自由切換與管理個人常用回答範本。',
+          captionEn:
+            'Manage built-in Standard, Concise, and Deep Reading templates alongside your own custom conversation presets.',
+        },
+        {
+          labelZh: '新增自訂範本',
+          labelEn: 'Custom Prompt',
+          src: `${import.meta.env.BASE_URL}assets/aistudio/image_0e6bf57a.png`,
+          captionZh:
+            '自由定義範本名稱與回答要求（例如條列核心結論、方法限制與實驗條件），並依翻譯目標語言自動調整輸出。',
+          captionEn:
+            'Create reusable answer instructions tailored to your research workflow with automatic target-language adaptation.',
+        },
+      ],
     },
   ],
   '04': [
@@ -120,9 +178,43 @@ const STAGE_FEATURE_DEMOS: Record<
       captionEn: 'Split notes & Markmap workspace with expand/collapse controls and Obsidian, XMind & SVG export',
     },
     {
-      src: `${import.meta.env.BASE_URL}assets/aistudio/image_a6a27ccb.png`,
-      captionZh: '離線預渲染與開放格式匯出：支援匯出完整離線 HTML 與輕量手機版（預先編譯 KaTeX，相容 iOS 檔案 App）',
-      captionEn: 'Pre-compiled offline HTML & compact mobile export (compatible with iOS Files) alongside open local storage',
+      src: `${import.meta.env.BASE_URL}assets/aistudio/image_b8a96e1b.png`,
+      captionZh:
+        'EPUB 3 電子書與離線 HTML 匯出：自動產生電子書封面、向量 SVG 數學公式與深淺色適配，相容 Apple Books、電子紙與 iOS 檔案 App',
+      captionEn:
+        'Export EPUB 3 e-books (auto-generated cover, vector SVG math & dark/light themes) and pre-compiled offline HTML for mobile and e-readers',
+      altViews: [
+        {
+          labelZh: 'EPUB／離線匯出選單',
+          labelEn: 'Export Menu',
+          src: `${import.meta.env.BASE_URL}assets/aistudio/image_b8a96e1b.png`,
+          captionZh:
+            '於文獻詳情選單一鍵匯出 EPUB 3 電子書、完整離線 HTML 或輕量手機版，支援 Apple Books 觸控雙語切換與彈出式腳註。',
+          captionEn:
+            'Export EPUB 3 e-books, full offline HTML, or compact mobile packages directly from the library menu.',
+        },
+        {
+          labelZh: 'EPUB 淺色閱讀',
+          labelEn: 'EPUB Light',
+          src: `${import.meta.env.BASE_URL}assets/aistudio/image_5c52f131.png`,
+          captionZh:
+            'EPUB 3 淺色模式實機效果：透過 ziamath 離線渲染向量 SVG 數學公式，完整保留多色螢光筆標註與行內附註。',
+          captionEn:
+            'EPUB 3 light theme: offline SVG math equations via ziamath with preserved multi-color highlights and popup footnotes.',
+          fit: 'contain',
+        },
+        {
+          labelZh: 'EPUB 深色閱讀',
+          labelEn: 'EPUB Dark',
+          src: `${import.meta.env.BASE_URL}assets/aistudio/image_6893920e.png`,
+          captionZh:
+            'EPUB 3 深色模式自動適配表格框線、數學公式與多色螢光筆對比，平板與夜間閱讀同樣清晰護眼。',
+          captionEn:
+            'EPUB 3 dark theme automatically adapts table borders, math symbols, and highlight contrast for comfortable night reading.',
+          fit: 'contain',
+          darkBg: true,
+        },
+      ],
     },
   ],
 };
@@ -156,6 +248,8 @@ export function CoreWorkflow({
     : lang === 'zh'
     ? currentDemo.captionZh
     : currentDemo.captionEn;
+  const isContainFit = activeAltView?.fit === 'contain';
+  const isDarkPreviewBg = Boolean(activeAltView?.darkBg);
 
   const handleStepSelect = (id: '01' | '02' | '03' | '04') => {
     onSelectStep(id);
@@ -452,13 +546,17 @@ status: archived
                         caption: currentDemoCaption,
                       })
                     }
-                    className="group block w-full overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[#f6f3ec] text-left"
+                    className={`group block w-full overflow-hidden rounded-xl border border-[var(--border-subtle)] text-left ${
+                      isDarkPreviewBg ? 'bg-[#171614]' : 'bg-[#f6f3ec]'
+                    }`}
                   >
                     <img
                       src={currentDemoSrc}
                       alt={currentDemoCaption}
                       referrerPolicy="no-referrer"
-                      className="aspect-[16/10] w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.01]"
+                      className={`aspect-[16/10] w-full transition-transform duration-300 group-hover:scale-[1.01] ${
+                        isContainFit ? 'object-contain object-center p-2' : 'object-cover object-top'
+                      }`}
                     />
                   </button>
                   <p className="mt-3 text-xs leading-relaxed text-[var(--text-secondary)]">

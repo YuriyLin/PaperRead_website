@@ -20,6 +20,15 @@ export function Navbar({
 }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('');
+  const [stars, setStars] = useState<number>(() => {
+    try {
+      const cached = sessionStorage.getItem('paperread_gh_stars');
+      const parsed = cached ? Number(cached) : NaN;
+      return Number.isFinite(parsed) && parsed > 0 ? parsed : 483;
+    } catch {
+      return 483;
+    }
+  });
 
   const navItems = [
     { href: '#workflow', id: 'workflow', label: t.workflow },
@@ -48,6 +57,30 @@ export function Navbar({
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    let cancelled = false;
+    fetch('https://api.github.com/repos/YuriyLin/PaperRead')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!cancelled && data && typeof data.stargazers_count === 'number' && data.stargazers_count > 0) {
+          setStars(data.stargazers_count);
+          try {
+            sessionStorage.setItem('paperread_gh_stars', String(data.stargazers_count));
+          } catch {
+            // Ignore storage restrictions
+          }
+        }
+      })
+      .catch(() => {
+        // Keep fallback count when offline or rate-limited
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const formattedStars = stars.toLocaleString();
+
   return (
     <header className="sticky top-0 z-50 border-b border-[var(--border-subtle)] bg-[var(--bg-page)]/88 backdrop-blur-md transition-colors">
       <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-4 px-6">
@@ -63,7 +96,7 @@ export function Navbar({
           />
           <span className="text-lg">PaperRead</span>
           <span className="font-code tabular-nums text-xs font-medium text-[var(--text-muted)]">
-            v1.5.4
+            v1.5.5
           </span>
         </a>
 
@@ -113,7 +146,7 @@ export function Navbar({
           >
             <Star className="h-3.5 w-3.5 text-[var(--accent-amber)]" />
             <span>GitHub</span>
-            <span className="font-code tabular-nums text-[var(--text-muted)]">350+</span>
+            <span className="font-code tabular-nums text-[var(--text-muted)]">{formattedStars}</span>
           </a>
 
           <button
@@ -158,7 +191,7 @@ export function Navbar({
                 className="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-2)] text-xs font-semibold text-[var(--text-primary)]"
               >
                 <Star className="h-3.5 w-3.5 text-[var(--accent-amber)]" />
-                <span>GitHub (350+ ★)</span>
+                <span>GitHub ({formattedStars} ★)</span>
               </a>
               <button
                 type="button"

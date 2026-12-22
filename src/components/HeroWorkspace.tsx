@@ -105,6 +105,16 @@ const DEMO_GROUPS: Record<MockupTab, DemoShot[]> = {
       captionEn:
         'Trace citation lineage and recommended reading sequences visually, then queue papers directly to your board.',
     },
+    {
+      id: 'citation-tree',
+      labelZh: '文末引用一鍵入庫',
+      labelEn: 'One-Click Citation Import',
+      src: `${import.meta.env.BASE_URL}assets/aistudio/image_749208df.png`,
+      captionZh:
+        '左側抽屜展開本地引用樹，文末參考文獻支援一鍵「加入文獻庫」自動辨識 DOI / arXiv，點擊即可雙向跳轉。',
+      captionEn:
+        'Browse local citation trees in the left drawer and import references in one click with automatic DOI / arXiv lookup.',
+    },
   ],
   annotate: [
     {
@@ -144,14 +154,14 @@ const DEMO_GROUPS: Record<MockupTab, DemoShot[]> = {
     },
     {
       id: 'chatAI',
-      labelZh: '原文錨定 AI 問答',
-      labelEn: 'Source-Grounded Q&A',
-      src: `${import.meta.env.BASE_URL}paperread/chatAI.jpg`,
+      labelZh: '跨論文問 AI 與引用回跳',
+      labelEn: 'Cross-Paper Ask AI & Jump-Back',
+      src: `${import.meta.env.BASE_URL}assets/aistudio/image_ac7195c3.png`,
       srcEn: `${import.meta.env.BASE_URL}assets/aistudio/askAI_918778f6.png`,
       captionZh:
-        '針對特定公式或段落提問時，自動附上對應章節出處與公式推導拆解，不脫離原文脈絡。',
+        '支援指定「參考範圍」跨論文檢索問答、自訂回答範本、圖表懸停預覽與一鍵「返回剛才讀的地方」。',
       captionEn:
-        'Ask questions anchored to specific equations or paragraphs with traceable section references.',
+        'Query across selected papers via Scope, customize answer templates, preview cited tables on hover, and jump right back.',
     },
   ],
 };
@@ -793,7 +803,7 @@ export function HeroWorkspace({
                     <span>{lang === 'zh' ? currentShot.captionZh : currentShot.captionEn}</span>
                   </p>
                   <span className="font-code text-[11px] text-[var(--text-muted)]">
-                    PaperRead v1.5.4 · Real UI
+                    PaperRead v1.5.5 · Real UI
                   </span>
                 </div>
               </motion.div>
