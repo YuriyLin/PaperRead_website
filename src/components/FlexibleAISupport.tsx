@@ -197,14 +197,14 @@ export function FlexibleAISupport({ lang, t }: FlexibleAISupportProps) {
           })}
         </div>
 
-        {/* Interactive PaperRead v1.5.5 Settings · Model Switcher UI + Config JSON Toggle */}
+        {/* Interactive PaperRead v1.5.6 Settings · Model Switcher UI + Config JSON Toggle */}
         <div className="mt-6 overflow-hidden rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)]">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] bg-[var(--bg-surface-2)] px-4 py-2.5 text-xs">
             <span className="font-code font-semibold text-[var(--text-primary)]">
               {previewView === 'ui'
                 ? lang === 'zh'
-                  ? 'PaperRead · 設定 · 模型切換介面 (v1.5.5)'
-                  : 'PaperRead · Settings · Model Switcher (v1.5.5)'
+                  ? 'PaperRead · 設定 · 模型切換介面 (v1.5.6)'
+                  : 'PaperRead · Settings · Model Switcher (v1.5.6)'
                 : '~/PaperRead/config.json'}
             </span>
             <div className="flex items-center gap-2">

@@ -47,9 +47,9 @@ const DEMO_GROUPS: Record<MockupTab, DemoShot[]> = {
       src: `${import.meta.env.BASE_URL}paperread/readingpage.jpg`,
       srcEn: `${import.meta.env.BASE_URL}assets/aistudio/readingpage_0e301299.png`,
       captionZh:
-        '譯文與英文原文同步對齊顯示，數學公式、引用編號與段落脈絡精準對應，點擊即可核對原文。',
+        '支援上下與左右並排雙語對照，搭配公式透視（符號懸停定義與 Σ 步驟拆解），點擊即可核對原文。',
       captionEn:
-        'Synchronized bilingual reading view preserving mathematical equations, citations, and paragraph alignment.',
+        'Side-by-side or stacked bilingual reading with Formula Inspector (hover symbol definitions & Σ step breakdown).',
     },
     {
       id: 'pages',
@@ -57,9 +57,9 @@ const DEMO_GROUPS: Record<MockupTab, DemoShot[]> = {
       labelEn: 'PDF Original-Page Lightbox',
       src: `${import.meta.env.BASE_URL}assets/aistudio/image_67d7923c.png`,
       captionZh:
-        '右側即時跟隨顯示原始 PDF 頁面，隨時核對公式編號、表格數值與雙欄原始排版，避免誤讀。',
+        '右側即時跟隨顯示原始 PDF 頁面，放大時依螢幕解析度重新繪製保持銳利清晰，隨時核對公式與表格。',
       captionEn:
-        'Side-by-side original PDF page follower lets you verify equations, tables, and figures against the source.',
+        'Side-by-side PDF follower re-renders crisply at display resolution on zoom so equations and tables stay razor-sharp.',
     },
     {
       id: 'tabs-window',
@@ -111,9 +111,9 @@ const DEMO_GROUPS: Record<MockupTab, DemoShot[]> = {
       labelEn: 'One-Click Citation Import',
       src: `${import.meta.env.BASE_URL}assets/aistudio/image_749208df.png`,
       captionZh:
-        '左側抽屜展開本地引用樹，文末參考文獻支援一鍵「加入文獻庫」自動辨識 DOI / arXiv，點擊即可雙向跳轉。',
+        '左側抽屜展開本地引用樹並搭配「必讀雷達」挖掘庫內高頻被引文獻，支援多引擎比對一鍵加入文獻庫。',
       captionEn:
-        'Browse local citation trees in the left drawer and import references in one click with automatic DOI / arXiv lookup.',
+        'Browse local citation trees, uncover missing high-impact papers via Must-Read Radar, and import references in one click.',
     },
   ],
   annotate: [
@@ -186,10 +186,10 @@ const ORBIT_NODES: OrbitNodeMeta[] = [
     demoTab: 'kanban',
     titleZh: '探索與排程',
     titleEn: 'Discover',
-    subZh: 'OpenAlex · 看板 · 閱讀路徑',
-    subEn: 'OpenAlex · Kanban · Paths',
-    detailZh: '串聯引用脈絡與閱讀看板，將龐雜文獻收斂為清晰的每日閱讀排程。',
-    detailEn: 'Connect citation lineage and Kanban columns into a calm daily reading queue.',
+    subZh: 'OpenAlex · 看板 · 必讀雷達',
+    subEn: 'OpenAlex · Kanban · Radar',
+    detailZh: '串聯引用脈絡、必讀雷達與閱讀看板，將龐雜文獻收斂為清晰的每日閱讀排程。',
+    detailEn: 'Connect citation lineage, Must-Read Radar, and Kanban columns into a calm daily reading queue.',
     thumb: `${import.meta.env.BASE_URL}paperread/route.jpg`,
     thumbEn: `${import.meta.env.BASE_URL}assets/aistudio/route_8a14f9c2.png`,
     tag: 'SQLite + OpenAlex',
@@ -199,38 +199,38 @@ const ORBIT_NODES: OrbitNodeMeta[] = [
     demoTab: 'bilingual',
     titleZh: '雙語與註記',
     titleEn: 'Read & Ink',
-    subZh: '原頁燈箱 · 手寫 · 貼紙',
-    subEn: 'PDF Lightbox · Ink · Stickers',
-    detailZh: '原文與譯文並排對照，結合手寫畫筆、貼紙素材與 Zotero 批次匯入。',
-    detailEn: 'Verify bilingual prose beside original PDF pages with freehand ink & stickers.',
+    subZh: '左右雙語 · 公式透視 · 手寫',
+    subEn: 'Bilingual · Formula · Ink',
+    detailZh: '左右／上下雙語對照搭配公式透視（懸停符號定義與 Σ 拆解），整合手寫貼紙與清晰原頁放大。',
+    detailEn: 'Read side-by-side bilingual prose with Formula Inspector, crisp PDF zoom, and unified ink & stickers.',
     thumb: `${import.meta.env.BASE_URL}paperread/handwrite.jpg`,
     thumbEn: `${import.meta.env.BASE_URL}assets/aistudio/handwrite_sticker_32fe6077.png`,
-    tag: 'PDF + Handwriting',
+    tag: 'Formula + Ink',
   },
   {
     step: '03',
     demoTab: 'mindmap',
     titleZh: '深度剖析',
     titleEn: 'Analyze',
-    subZh: '心智圖 · 跨論文比較',
-    subEn: 'Mindmap · Cross-Search',
-    detailZh: '一鍵生成結構化心智圖，進行 2–5 篇論文比較與附帶頁碼的問答。',
-    detailEn: 'Map paper structure into mindmaps and compare 2–5 papers with grounded Q&A.',
+    subZh: 'Ctrl+K 搜尋 · 文獻矩陣 · 問 AI',
+    subEn: 'Ctrl+K · Matrix · Ask AI',
+    detailZh: '支援全庫關鍵字／語意搜尋（Ctrl+K）、無篇數上限文獻矩陣、心智圖與跨論文引文問答。',
+    detailEn: 'Search every paper via Ctrl+K (with optional local semantic model), build unlimited Literature Matrices, and map ideas.',
     thumb: `${import.meta.env.BASE_URL}paperread/mindmap.jpg`,
     thumbEn: `${import.meta.env.BASE_URL}assets/aistudio/mindmap_28437af2.png`,
-    tag: 'Mindmap + Search',
+    tag: 'Ctrl+K + Matrix',
   },
   {
     step: '04',
     demoTab: 'annotate',
     titleZh: '知識庫匯出',
     titleEn: 'Organize',
-    subZh: 'Obsidian · Markdown · JSON',
-    subEn: 'Obsidian · Markdown · JSON',
-    detailZh: '自動建立雙向 [[WikiLinks]]，所有資產以開放格式保存在 ~/PaperRead。',
-    detailEn: 'Export structured notes with [[WikiLinks]] in pure Markdown & JSON locally.',
+    subZh: 'Obsidian · EPUB 3 · Markdown',
+    subEn: 'Obsidian · EPUB 3 · Markdown',
+    detailZh: '自動建立雙向 [[WikiLinks]] 並支援匯出 EPUB 3 電子書與離線 HTML，資產全數本機保存。',
+    detailEn: 'Export Obsidian [[WikiLinks]], EPUB 3 e-books, and offline HTML while keeping all assets locally.',
     thumb: `${import.meta.env.BASE_URL}paperread/readingnote.jpg`,
-    tag: '[[WikiLinks]]',
+    tag: 'Obsidian + EPUB 3',
   },
 ];
 
@@ -803,7 +803,7 @@ export function HeroWorkspace({
                     <span>{lang === 'zh' ? currentShot.captionZh : currentShot.captionEn}</span>
                   </p>
                   <span className="font-code text-[11px] text-[var(--text-muted)]">
-                    PaperRead v1.5.5 · Real UI
+                    PaperRead v1.5.6 · Real UI
                   </span>
                 </div>
               </motion.div>

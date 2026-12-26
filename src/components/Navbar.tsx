@@ -24,9 +24,9 @@ export function Navbar({
     try {
       const cached = sessionStorage.getItem('paperread_gh_stars');
       const parsed = cached ? Number(cached) : NaN;
-      return Number.isFinite(parsed) && parsed > 0 ? parsed : 483;
+      return Number.isFinite(parsed) && parsed > 0 ? parsed : 519;
     } catch {
-      return 483;
+      return 519;
     }
   });
 
@@ -96,7 +96,7 @@ export function Navbar({
           />
           <span className="text-lg">PaperRead</span>
           <span className="font-code tabular-nums text-xs font-medium text-[var(--text-muted)]">
-            v1.5.5
+            v1.5.6
           </span>
         </a>
 

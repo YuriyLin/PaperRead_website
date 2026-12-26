@@ -50,9 +50,9 @@ const STAGE_FEATURE_DEMOS: Record<
     {
       src: `${import.meta.env.BASE_URL}assets/aistudio/image_749208df.png`,
       captionZh:
-        '文末參考文獻一鍵入庫與本地引用樹：左側抽屜展開本地引用樹，並整合 Crossref／arXiv／OpenAlex／Semantic Scholar 候選論文比對與落地頁 PDF 解析，無公開 PDF 或多筆相符時可挑選候選或開啟論文頁',
+        '必讀雷達、文末引用一鍵入庫與本地引用樹：自動找出被庫內多篇論文引用卻尚未收錄的文獻直接入庫，並整合 Crossref／arXiv／OpenAlex／Semantic Scholar 候選比對與落地頁 PDF 解析',
       captionEn:
-        'Citations drawer & one-click reference import: resolve DOI, arXiv & landing-page PDFs across Crossref, arXiv, OpenAlex & Semantic Scholar with multi-candidate picker and local citation trees',
+        'Must-Read Radar, Citations drawer & one-click import: discover uncollected papers cited across your library and resolve DOI, arXiv & landing-page PDFs across four academic engines',
     },
   ],
   '02': [
@@ -64,8 +64,10 @@ const STAGE_FEATURE_DEMOS: Record<
     {
       src: `${import.meta.env.BASE_URL}paperread/readingpage.jpg`,
       srcEn: `${import.meta.env.BASE_URL}assets/aistudio/readingpage_0e301299.png`,
-      captionZh: '雙語對照與原文核對：左側譯文與右側英文原文同步對齊，保留公式、粗斜體與交叉引用雙向跳轉',
-      captionEn: 'Bilingual split reader aligning translated prose and original English text with formula & cross-ref jumps',
+      captionZh:
+        '雙語左右並排、公式透視與原頁清晰放大：支援左右雙語排列與「重譯指定頁」；滑鼠懸停公式符號即顯示論文定義並標記全文，點選 Σ 可由 AI 拆解計算步驟',
+      captionEn:
+        'Side-by-side bilingual layout, Formula Inspector & crisp PDF zoom: hover any equation symbol for context-aware definitions, click Σ for AI step breakdowns, or retranslate specific pages',
     },
     {
       src: `${import.meta.env.BASE_URL}assets/aistudio/image_0bdf0301.png`,
@@ -104,8 +106,10 @@ const STAGE_FEATURE_DEMOS: Record<
     {
       src: `${import.meta.env.BASE_URL}assets/aistudio/handwrite_sticker_32fe6077.png`,
       srcEn: `${import.meta.env.BASE_URL}assets/aistudio/handwrite_sticker_32fe6077.png`,
-      captionZh: '手寫、貼紙與視覺標註：支援多色畫筆手寫、內建貼紙素材、螢光重點與側邊欄筆記',
-      captionEn: 'Handwriting, stickers & margin highlights with multi-color ink and built-in sticker packs',
+      captionZh:
+        '手寫、貼紙整合工具列與視覺標註：貼紙併入手寫工具列操作更直覺，支援多色畫筆手寫、螢光重點與側邊欄筆記',
+      captionEn:
+        'Unified handwriting & sticker toolbar with multi-color ink, built-in sticker packs, highlights, and margin notes',
     },
     {
       src: `${import.meta.env.BASE_URL}assets/aistudio/image_1e761dc0.png`,
@@ -116,13 +120,17 @@ const STAGE_FEATURE_DEMOS: Record<
   '03': [
     {
       src: `${import.meta.env.BASE_URL}paperread/keywordsearch.jpg`,
-      captionZh: '跨論文關鍵字搜尋：同時比對多篇論文原文與譯文片段，一鍵定位回原始段落',
-      captionEn: 'Cross-paper bilingual keyword search jumping directly to matched paragraphs',
+      captionZh:
+        '全庫搜尋（Ctrl+K／Cmd+K）：搜尋所有論文、正文、劃線與筆記並直達段落，結果即時渲染 LaTeX 公式；可選載約 250MB 本機語意模型支援語意檢索',
+      captionEn:
+        'Library Search (Ctrl+K / Cmd+K): search papers, prose, highlights & notes with rendered LaTeX equations and an optional ~250MB local semantic model',
     },
     {
       src: `${import.meta.env.BASE_URL}assets/aistudio/image_9878a0d8.png`,
-      captionZh: '論文深度剖析報告：長文比例分桶防截斷，呈現實證判定、支持證據、問題分析與 Markdown 複製',
-      captionEn: 'Deep Paper Audit report with bucketed anti-truncation extraction, evidence verdicts, and Markdown export',
+      captionZh:
+        '深度剖析報告與文獻矩陣（無篇數上限）：AI 附原文依據自動填入空白格且不覆蓋手動修改，可產出綜述報告並匯出 CSV、Markdown 或 Obsidian',
+      captionEn:
+        'Deep Audit & unlimited Literature Matrix: AI fills blank cells with grounded citations while preserving manual edits, plus synthesis reports and CSV / Markdown / Obsidian export',
     },
     {
       src: `${import.meta.env.BASE_URL}assets/aistudio/image_ac7195c3.png`,

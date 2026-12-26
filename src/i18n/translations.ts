@@ -197,12 +197,12 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       langSwitchLabel: '繁 / EN',
     },
     hero: {
-      kicker: 'OPEN SOURCE · LOCAL-FIRST AI RESEARCH WORKSPACE · v1.5.5',
+      kicker: 'OPEN SOURCE · LOCAL-FIRST AI RESEARCH WORKSPACE · v1.5.6',
       brandSuffix: 'AI 學術研究與論文閱讀工作區',
       headline: '從文獻探索、論文閱讀到知識整理的個人研究工作區',
       subtitle:
-        '建立於 EasyRead 之上持續開源開發，將 OpenAlex 文獻探索、看板排程、雙語原頁對照、手寫貼紙註記與 Obsidian／EPUB 知識整理整合進同一個本機工作區。',
-      ctaDesktop: '下載桌面版 (v1.5.5)',
+        '建立於 EasyRead 之上持續開源開發，將 OpenAlex 探索、必讀雷達、雙語公式透視、全庫語意搜尋（Ctrl+K）、文獻矩陣與 Obsidian／EPUB 3 匯出整合進同一個本機工作區。',
+      ctaDesktop: '下載桌面版 (v1.5.6)',
       ctaDocker: 'Docker 快速部署',
       ctaGithub: '瀏覽 GitHub',
       workspaceLabel: '~/PaperRead · Local Workspace',
@@ -259,7 +259,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
         '沿用 EasyRead 專案原有的 AI 論文閱讀基礎，包含 PDF 原頁／譯文對照、基本註記及 AI 對話能力，並向原專案與其貢獻者明確致謝。',
       paperreadTitle: 'PaperRead 的擴充方向',
       paperreadDesc:
-        '聚焦研究探索（OpenAlex、閱讀看板、漸進式閱讀路徑）、手寫與貼紙標註、Zotero 單向同步、心智圖、跨論文比較與 Obsidian 知識整理，持續擴增跨平台發布與測試維護。',
+        '聚焦研究探索（OpenAlex、閱讀看板、必讀雷達、閱讀路徑）、公式透視與手寫貼紙、全庫語意搜尋（Ctrl+K）、無篇數上限文獻矩陣、Zotero 同步與 Obsidian／EPUB 3 知識整理。',
     },
     workflow: {
       eyebrow: 'CORE WORKFLOW · 01 TO 04',
@@ -270,11 +270,11 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
           id: '01',
           code: '01 · Discover & Organize',
           title: '探索與排程',
-          shortDesc: 'OpenAlex、看板、路徑、引用入庫',
+          shortDesc: 'OpenAlex、看板、路徑、必讀雷達',
           heading: '從「找到相關論文」到「知道下一篇該讀什麼」',
-          lead: '將文獻搜尋、候選清單、引用脈絡與文末參考文獻一鍵入庫整理成連貫流程，並支援非同步背景任務。',
+          lead: '將文獻搜尋、候選清單、必讀雷達、引用脈絡與文末參考文獻一鍵入庫整理成連貫流程，並支援非同步背景任務。',
           versionNote:
-            '版本對應｜v1.4.2：探索、看板與路徑；v1.5.0：互動路徑地圖；v1.5.3：統一任務監控；v1.5.5：文末文獻一鍵入庫與本地引用樹',
+            '版本對應｜v1.4.2：探索與看板；v1.5.0：互動路徑地圖；v1.5.5：文末文獻一鍵入庫與本地引用樹；v1.5.6：必讀雷達（挖掘庫內高頻被引漏網文獻）',
           features: [
             {
               title: '研究探索（OpenAlex 整合）',
@@ -289,8 +289,8 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
               desc: '從主題或核心論文出發，串聯「背景入門 → 主流方法 → 核心研究 → 前沿延伸」視覺化閱讀順序與推薦理由。',
             },
             {
-              title: '參考文獻一鍵入庫與本地引用樹',
-              desc: '左側抽屜新增「引用」分頁展開本地引用樹；文末參考文獻整合 Crossref／arXiv／OpenAlex／Semantic Scholar 候選論文比對與落地頁 PDF 解析，支援多候選挑選、開啟論文頁或補選本機 PDF。',
+              title: '必讀雷達、參考文獻一鍵入庫與本地引用樹',
+              desc: '必讀雷達自動找出被庫內多篇論文引用卻尚未收錄的文獻並可直接篩選入庫；左側「引用」抽屜整合四大資料庫候選比對與落地頁 PDF 解析。',
             },
           ],
         },
@@ -298,27 +298,27 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
           id: '02',
           code: '02 · Read & Annotate',
           title: '沉浸閱讀與註記',
-          shortDesc: '標籤列、圖表側欄、手寫、貼紙',
+          shortDesc: '公式透視、左右雙語、圖表側欄、手寫',
           heading: '將個人標註與思考痕跡保留在可回溯的原文脈絡',
-          lead: '內文自動裁切顯示完整圖表並支援側欄集中對照與 CSV／PNG 匯出，搭配左右側欄切換、手寫貼紙與 Zotero 同步。',
+          lead: '支援左右雙語排列、公式透視符號定義與 Σ 拆解、高解析 PDF 原頁放大、圖表自動裁切側欄參考與整合式手寫貼紙工具列。',
           versionNote:
-            '版本對應｜v1.5.2：貼紙與多分頁；v1.5.3：Zotero 同步；v1.5.4：圖片自動裁切與 MinerU；v1.5.5：側欄圖表 CSV／PNG 匯出、原頁精準置中跟隨與左右側欄切換',
+            '版本對應｜v1.5.4：圖片自動裁切與 MinerU；v1.5.5：圖表 PNG／CSV 匯出與左右側欄；v1.5.6：公式透視（懸停定義／Σ 拆解）、左右雙語排列、原頁依解析度重繪與「重譯指定頁」',
           features: [
             {
               title: 'Chrome 風格多分頁標籤列設計',
               desc: '參考 Chrome 標籤頁設計，多篇論文可於頂部標籤列自由切換並各自保留閱讀位置，也可拖曳成獨立視窗並排比較。',
             },
             {
-              title: '雙語對照、樣式保留與交叉跳轉',
-              desc: '左側譯文與右側英文原文同步對齊，原頁 PDF 隨捲動精準置中跟隨，保留粗斜體與圖表、章節、公式雙向跳轉。',
+              title: '左右雙語對照、公式透視與原頁清晰放大',
+              desc: '支援上下與左右雙語排列、依螢幕解析度重繪清晰 PDF 原頁與「重譯指定頁」；懸停公式符號即顯論文定義並標記全文，按 Σ 可由 AI 拆解步驟。',
             },
             {
               title: '圖片自動裁切、側欄圖表與媒體匯出',
               desc: '內文完整瀏覽高解析自動裁切圖表（支援手動重框），一鍵固定右側側欄參考，並支援圖片存 PNG 與表格匯出 CSV。',
             },
             {
-              title: '手寫、貼紙與套索群組',
-              desc: '支援滑鼠／觸控手寫、筆寬與顏色切換、橡皮擦復原重做，以及內建貼紙素材、文字方塊與套索群組移動。',
+              title: '手寫、貼紙整合工具列與套索群組',
+              desc: '貼紙併入手寫工具列操作更精簡，支援滑鼠／觸控手寫、筆寬與顏色切換、文字方塊與套索群組移動，側欄自動記住上次狀態。',
             },
             {
               title: '全螢幕筆記與 Zotero 單向同步',
@@ -330,19 +330,19 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
           id: '03',
           code: '03 · Analyze & Connect',
           title: '深度剖析與連結',
-          shortDesc: '跨論文檢索、深度剖析、跨論文問 AI',
-          heading: '從單篇理解延伸到跨論文比較，並回到原文核對',
-          lead: '提供跨論文 KaTeX 檢索、長文分桶深度剖析，以及支援指定「參考範圍」與自訂回答範本的跨論文問 AI。',
+          shortDesc: 'Ctrl+K 全庫搜尋、文獻矩陣、跨論文問 AI',
+          heading: '從單篇理解延伸到跨論文綜合分析，並回到原文核對',
+          lead: '提供全庫關鍵字／語意搜尋（Ctrl+K）、無篇數上限文獻矩陣、長文分桶深度剖析，以及支援指定「參考範圍」與自訂範本的跨論文問 AI。',
           versionNote:
-            '版本對應｜v1.5.2：深度剖析與 2–5 篇比較；v1.5.3：長文防截斷與附加檔案；v1.5.5：跨論文問 AI「參考範圍」、自訂範本管理、公式即時預覽與引用懸停跳轉',
+            '版本對應｜v1.5.3：長文防截斷與附加檔案；v1.5.5：跨論文問 AI「參考範圍」與自訂範本；v1.5.6：全庫搜尋（Ctrl+K＋可選本機語意模型）與無篇數上限文獻矩陣',
           features: [
             {
-              title: '跨論文 KaTeX 雙欄檢索與全英文介面',
-              desc: '同時檢索多篇論文原文與譯文，支援 KaTeX 高亮定位；Research Explorer、標籤列與任務彈窗亦提供完整英文介面。',
+              title: '全庫搜尋（Ctrl+K）與本機語意模型',
+              desc: '任一頁面按 Ctrl+K（macOS Cmd+K）即可搜尋所有論文、正文、劃線與筆記並直達段落，LaTeX 即時渲染為公式；可選載約 250MB 本機語意模型以相近說法檢索。',
             },
             {
-              title: '深度剖析報告與多維度比較',
-              desc: '長文依章節比例分桶抽取避免後半篇截斷，產出含實證判定與證據表的剖析報告，並支援 2–5 篇橫向比較。',
+              title: '深度剖析報告與文獻矩陣（無篇數上限）',
+              desc: '文獻矩陣取代舊版 5 篇限制，AI 附原文依據填入空白格且不覆蓋手動編修，支援產出綜述報告並匯出 CSV／Markdown／Obsidian；同時保留長文分桶深度剖析。',
             },
             {
               title: '跨論文問 AI、自訂範本與附加文件',
@@ -356,17 +356,17 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
           title: '建構長期知識庫',
           shortDesc: 'Obsidian、EPUB 3 電子書與離線 HTML',
           heading: '將閱讀成果轉為可保存、可遷移的長期研究資產',
-          lead: '把摘要、深度剖析、標註、心智圖與閱讀譯文匯出為 Obsidian Markdown、XMind／SVG、離線 HTML 與 EPUB 3 電子書。',
+          lead: '把摘要、文獻矩陣、深度剖析、標註、心智圖與閱讀譯文匯出為 Obsidian Markdown、CSV、XMind／SVG、離線 HTML 與 EPUB 3 電子書。',
           versionNote:
-            '開放格式原則｜v1.5.5 新增 EPUB 3 電子書匯出（自動產生電子書封面、Apple Books 觸控雙語切換、深淺色適配與 ziamath 向量 SVG 公式）',
+            '開放格式原則｜v1.5.5 新增 EPUB 3 電子書匯出（自動封面、雙語切換與 ziamath SVG 公式）；v1.5.6 改為匯出時按需連結 Obsidian Vault 並修正化學式與星號渲染',
           features: [
             {
-              title: 'Obsidian 與 XMind / SVG 匯出',
-              desc: '筆記與分析報告自動生成 YAML Frontmatter 與 [[WikiLinks]]，Markmap 支援展開／收合並可匯出 XMind 與 SVG。',
+              title: 'Obsidian、CSV 與 XMind / SVG 匯出',
+              desc: 'Obsidian Vault 改為匯出時才需設定並可隨時更換路徑；自動生成 YAML Frontmatter 與 [[WikiLinks]]，文獻矩陣支援 CSV／Markdown，Markmap 支援 XMind／SVG。',
             },
             {
               title: 'EPUB 3 電子書與離線預渲染匯出',
-              desc: '一鍵匯出 EPUB 3 電子書（自動產生電子書封面、雙語切換、向量 SVG 公式、深淺色與彈出式腳註）及離線 HTML，相容 Apple Books 與手機閱讀。',
+              desc: '一鍵匯出 EPUB 3 電子書（自動封面、雙語切換、向量 SVG 公式與化學式適配、深淺色與彈出式腳註）及離線 HTML，相容 Apple Books 與手機閱讀。',
             },
           ],
         },
@@ -400,7 +400,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
           kicker: 'Mode 02 · Cloud API',
           title: '雲端 API',
           desc: '自由填入自有 API Key 或自訂相容端點，用於高品質雙語翻譯與長論文剖析。',
-          providers: ['OpenAI', 'Claude', 'Gemini', 'DeepSeek'],
+          providers: ['OpenAI', 'Claude', 'Gemini', 'DeepSeek', 'Qwen'],
         },
         {
           id: 'local',
@@ -439,20 +439,26 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       milestones: [
         {
           badge: '目前正式版',
-          version: 'v1.5.5',
+          version: 'v1.5.6',
           highlights: [
-            'EPUB 3 電子書匯出（自動封面／深淺色／SVG 公式）',
-            '跨論文問 AI「參考範圍」與自訂回答範本',
-            '多引擎文獻候選比對一鍵入庫與本地引用樹',
+            '全庫搜尋（Ctrl+K）與選配本機語意模型',
+            '文獻矩陣（無篇數上限）與必讀雷達',
+            '公式透視（符號定義、Σ 拆解）與左右雙語',
           ],
           current: true,
         },
         {
+          version: 'v1.5.5',
+          highlights: [
+            'EPUB 3 電子書匯出與跨論文問 AI 參考範圍',
+            '多引擎文獻候選比對一鍵入庫與本地引用樹',
+          ],
+        },
+        {
           version: 'v1.5.4',
           highlights: [
-            '圖片自動裁切與右側側欄對照',
-            '整合 MinerU 結構解析（雲端／本地）',
-            '單表重新解析與自訂翻譯補充指令',
+            '圖片自動裁切、右側側欄對照與單表重解析',
+            '整合 MinerU 結構解析（雲端／本地自架）',
           ],
         },
         {
@@ -464,19 +470,29 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
           highlights: ['貼紙素材庫、多論文分頁雙開', '深度剖析報告與互動心智圖'],
         },
         {
-          version: 'v1.5.0 – v1.5.1',
-          highlights: ['互動閱讀路徑、Quick Peek 快速預覽', '滑鼠手寫註記與 Zotero 批次匯入'],
-        },
-        {
-          version: 'v1.4.2 – v1.4.6',
+          version: 'v1.4.2 – v1.5.1',
           highlights: [
-            '研究工作區與 OpenAlex 探索上線',
-            'AI 智慧標註與跨平台 Docker / AppImage',
+            'OpenAlex 探索、互動閱讀路徑與 Quick Peek',
+            '手寫註記、AI 智慧標註與跨平台 Docker / AppImage',
           ],
         },
       ],
       issuesTitle: '可驗證的社群問題修復案例',
       issues: [
+        {
+          id: 'ISSUE #16 · 已關閉／完成',
+          status: 'v1.5.6 · 翻譯核心',
+          title: '修正目錄 References 誤判導致正文漏譯並新增「重譯指定頁」',
+          desc: '避免將目錄頁的 References 誤認為參考文獻起點而跳過後續章節；新增「重譯指定頁…」功能，可單獨補譯受影響頁面並完整保留其他頁的譯文、筆記與劃線。',
+          url: 'https://github.com/YuriyLin/PaperRead/issues/16',
+        },
+        {
+          id: 'ISSUE #15 · 已關閉／完成',
+          status: 'v1.5.6 · PDF 閱讀器',
+          title: 'PDF 原頁放大依螢幕解析度重新繪製',
+          desc: '修正放大檢視 PDF 原文頁時影像模糊的問題，改為依據當前螢幕解析度即時重繪，讓細小公式符號與多欄表格維持清晰銳利。',
+          url: 'https://github.com/YuriyLin/PaperRead/issues/15',
+        },
         {
           id: 'ISSUE #6 · 已關閉／完成',
           status: 'Linux / Firefox',
@@ -519,7 +535,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       eyebrow: 'INSTALLATION & QUICK START',
       title: '多平台安裝與快速上手導覽',
       descPrefix:
-        '目前最新正式發布版本為 v1.5.5。支援桌面端一鍵安裝、應用內自動檢查更新與 Docker 自架瀏覽器版。',
+        '目前最新正式發布版本為 v1.5.6。支援桌面端一鍵安裝、應用內自動檢查更新與 Docker 自架瀏覽器版。',
       detectedPrefix: '已自動偵測您的環境：',
       copyBtn: '複製指令',
       copiedBtn: '已複製',
@@ -582,12 +598,12 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       langSwitchLabel: 'EN / 繁',
     },
     hero: {
-      kicker: 'OPEN SOURCE · LOCAL-FIRST AI RESEARCH WORKSPACE · v1.5.5',
+      kicker: 'OPEN SOURCE · LOCAL-FIRST AI RESEARCH WORKSPACE · v1.5.6',
       brandSuffix: 'AI Academic Research & Paper Reading Workspace',
       headline: 'A Local-First Personal Research Workspace from Discovery to Knowledge',
       subtitle:
-        'Built upon EasyRead, unifying OpenAlex literature search, reading Kanban, bilingual original-page alignment, ink & sticker annotations, and Obsidian / EPUB 3 export in one local workspace.',
-      ctaDesktop: 'Download Desktop (v1.5.5)',
+        'Built upon EasyRead, unifying OpenAlex discovery, Must-Read Radar, bilingual Formula Inspector, Ctrl+K semantic search, unlimited Literature Matrix, and Obsidian / EPUB 3 export in one local workspace.',
+      ctaDesktop: 'Download Desktop (v1.5.6)',
       ctaDocker: 'Docker Quick Deploy',
       ctaGithub: 'Browse GitHub',
       workspaceLabel: '~/PaperRead · Local Workspace',
@@ -644,7 +660,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
         'Builds upon EasyRead’s core AI paper reading foundation—PDF original/translation alignment, foundational annotations, and AI chat—with explicit credit to upstream authors.',
       paperreadTitle: 'PaperRead Extensions',
       paperreadDesc:
-        'Expands into literature discovery (OpenAlex, Kanban, reading paths), ink & sticker annotations, Zotero one-way folder sync, mindmaps, multi-paper comparison, and cross-platform packaging.',
+        'Expands into literature discovery (OpenAlex, Kanban, Must-Read Radar, reading paths), Formula Inspector, ink & stickers, Ctrl+K semantic search, unlimited Literature Matrix, Zotero sync, and Obsidian / EPUB 3 export.',
     },
     workflow: {
       eyebrow: 'CORE WORKFLOW · 01 TO 04',
@@ -655,11 +671,11 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
           id: '01',
           code: '01 · Discover & Organize',
           title: 'Discover & Organize',
-          shortDesc: 'OpenAlex, Kanban, Paths, Citations',
+          shortDesc: 'OpenAlex, Kanban, Paths, Must-Read Radar',
           heading: 'From finding relevant papers to knowing what to read next',
-          lead: 'Connect topic search, candidate triaging, citation trees, and one-click reference import with non-blocking async background jobs.',
+          lead: 'Connect topic search, candidate triaging, Must-Read Radar, citation trees, and one-click reference import with non-blocking async background jobs.',
           versionNote:
-            'Releases | v1.4.2: Discovery & Kanban; v1.5.0: Interactive Path Map; v1.5.3: Unified Task Monitor; v1.5.5: One-Click Reference Import & Local Citation Tree',
+            'Releases | v1.4.2: Discovery & Kanban; v1.5.0: Interactive Path Map; v1.5.5: One-Click Reference Import & Local Citation Tree; v1.5.6: Must-Read Radar',
           features: [
             {
               title: 'OpenAlex Research Search',
@@ -674,8 +690,8 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
               desc: 'Trace foundational background → mainstream models → core papers → frontier gaps visually with rationale.',
             },
             {
-              title: 'One-Click Reference Import & Local Citation Tree',
-              desc: 'Browse local citation trees in the Citations drawer; match references across Crossref, arXiv, OpenAlex & Semantic Scholar with landing-page PDF parsing, candidate picker, or local PDF fallback.',
+              title: 'Must-Read Radar, One-Click Import & Citation Tree',
+              desc: 'Surface frequently cited papers missing from your library and import them directly; resolve end-of-paper references across Crossref, arXiv, OpenAlex & Semantic Scholar.',
             },
           ],
         },
@@ -683,27 +699,27 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
           id: '02',
           code: '02 · Read & Annotate',
           title: 'Read & Annotate',
-          shortDesc: 'Tab Bar, Figure Dock, Ink, Stickers',
+          shortDesc: 'Formula Inspector, Bilingual, Figure Dock, Ink',
           heading: 'Keep personal annotations anchored to traceable source context',
-          lead: 'Inspect auto-cropped figures inline or in the unified Figures & Tables dock with PNG/CSV export, left/right dock toggle, ink annotations, and Zotero sync.',
+          lead: 'Read in side-by-side bilingual mode with Formula Inspector, crisp display-res PDF zoom, auto-cropped figures with PNG/CSV export, and unified ink & stickers.',
           versionNote:
-            'Releases | v1.5.2: Tabs & Stickers; v1.5.3: Zotero Sync; v1.5.4: Auto-Cropped Figures & MinerU; v1.5.5: PNG/CSV Media Export, Centered PDF Follow & Left/Right Dock',
+            'Releases | v1.5.4: Auto-Cropped Figures & MinerU; v1.5.5: PNG/CSV Export & Dock Toggle; v1.5.6: Formula Inspector (Hover / Σ), Side-by-Side Bilingual, Crisp PDF Zoom & Retranslate Pages',
           features: [
             {
               title: 'Chrome-Style Multi-Tab Bar Design',
               desc: 'Switch effortlessly between open papers in the top Chrome-style tab strip with preserved positions, or drag tabs out to compare.',
             },
             {
-              title: 'Bilingual Split View, Styling & Cross-Refs',
-              desc: 'Align translated prose beside original text with centered PDF scroll-follow, preserved bold/italic styling, and bidirectional cross-ref jumps.',
+              title: 'Side-by-Side Bilingual, Formula Inspector & Crisp Zoom',
+              desc: 'Toggle stacked or side-by-side bilingual layout, re-render PDFs sharply on zoom, and retranslate specific pages; hover equation symbols for definitions or click Σ for AI step breakdowns.',
             },
             {
               title: 'Auto-Cropped Figures, Dock & Media Export',
               desc: 'Render crisp auto-cropped figures inline (with manual recrop), pin diagrams or tables in the side dock, and export PNG figures or CSV tables.',
             },
             {
-              title: 'Handwriting, Stickers & Lasso Group',
-              desc: 'Mouse/stylus ink with width, color, eraser, undo/redo, built-in sticker packs, and lasso group dragging.',
+              title: 'Unified Handwriting, Stickers & Lasso Group',
+              desc: 'Stickers are merged into the handwriting toolbar for a cleaner canvas with mouse/stylus ink, text boxes, lasso grouping, and persistent sidebar state.',
             },
             {
               title: 'Fullscreen Notes & Zotero One-Way Sync',
@@ -715,19 +731,19 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
           id: '03',
           code: '03 · Analyze & Connect',
           title: 'Analyze & Connect',
-          shortDesc: 'Cross-Paper Search, Deep Audit, Scope Q&A',
+          shortDesc: 'Ctrl+K Search, Literature Matrix, Scope Q&A',
           heading: 'Move from single-paper reading to cross-paper synthesis',
-          lead: 'Query bilingual KaTeX corpora, run bucketed long-paper audits, and ask questions across multiple papers with custom prompt templates.',
+          lead: 'Run Ctrl+K library & local semantic search, build unlimited Literature Matrices with grounded evidence, run bucketed deep audits, and ask across multiple papers.',
           versionNote:
-            'Releases | v1.5.2: Deep Audit & 2–5 Paper Compare; v1.5.3: Bucketed Audits & Attachments; v1.5.5: Cross-Paper Ask AI Scope, Custom Templates & Hover Previews',
+            'Releases | v1.5.3: Bucketed Audits & Attachments; v1.5.5: Cross-Paper Ask AI Scope & Templates; v1.5.6: Ctrl+K Library Search (Optional Semantic Model) & Unlimited Literature Matrix',
           features: [
             {
-              title: 'Cross-Paper KaTeX Search & Full English UI',
-              desc: 'Search English and translated corpora with KaTeX highlights; Research Explorer, tabs, logs, and job modals support full English.',
+              title: 'Library Search (Ctrl+K) & Local Semantic Model',
+              desc: 'Press Ctrl+K (Cmd+K on macOS) anywhere to search papers, prose, highlights, and notes with rendered LaTeX equations; optionally download a ~250MB local semantic model.',
             },
             {
-              title: 'Deep Audit Report & Multi-Paper Compare',
-              desc: 'Section-proportioned bucketing prevents long-paper truncation; inspect verdict & evidence tables or compare 2–5 papers.',
+              title: 'Deep Audit & Unlimited Literature Matrix',
+              desc: 'Replaces the old 5-paper comparison limit—AI fills blank matrix cells with source citations without overwriting manual edits, generates synthesis reports, and exports CSV/Markdown/Obsidian.',
             },
             {
               title: 'Cross-Paper Ask AI, Custom Templates & Files',
@@ -741,17 +757,17 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
           title: 'Build Your Knowledge Base',
           shortDesc: 'Obsidian, EPUB 3 E-Books & Offline HTML',
           heading: 'Turn deep reading into durable, portable research assets',
-          lead: 'Export structured summaries, audits, mindmaps, notes, and translated papers into Obsidian Markdown, XMind/SVG, offline HTML, and EPUB 3 e-books.',
+          lead: 'Export structured summaries, Literature Matrices, audits, mindmaps, notes, and translated papers into Obsidian Markdown, CSV, XMind/SVG, offline HTML, and EPUB 3 e-books.',
           versionNote:
-            'Open Format | v1.5.5 adds EPUB 3 e-book export with auto-generated covers, Apple Books bilingual toggle, dark/light themes & offline ziamath SVG math',
+            'Open Format | v1.5.5 adds EPUB 3 e-books (auto cover, bilingual toggle & ziamath SVG math); v1.5.6 switches Obsidian Vault to on-demand setup and fixes chemistry/asterisk rendering',
           features: [
             {
-              title: 'Obsidian & XMind / SVG Export',
-              desc: 'Generate YAML frontmatter and [[WikiLinks]] for Obsidian, plus Markmap expand/collapse controls and XMind/SVG export.',
+              title: 'Obsidian, CSV & XMind / SVG Export',
+              desc: 'Configure or switch your Obsidian Vault on demand at export time with YAML frontmatter & [[WikiLinks]], export Literature Matrices to CSV/Markdown, and export Markmap to XMind/SVG.',
             },
             {
               title: 'EPUB 3 E-Books & Pre-Rendered Offline HTML',
-              desc: 'Export EPUB 3 e-books (auto-generated cover, bilingual toggle, vector SVG equations, popup footnotes, dark/light themes) and standalone HTML for mobile & Apple Books.',
+              desc: 'Export EPUB 3 e-books (auto cover, bilingual toggle, vector SVG & chemical equations, popup footnotes, dark/light themes) and standalone HTML for mobile & Apple Books.',
             },
           ],
         },
@@ -785,7 +801,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
           kicker: 'Mode 02 · Cloud API',
           title: 'Cloud APIs',
           desc: 'Use your own API key or compatible endpoint for frontier-grade translation and deep paper breakdown.',
-          providers: ['OpenAI', 'Claude', 'Gemini', 'DeepSeek'],
+          providers: ['OpenAI', 'Claude', 'Gemini', 'DeepSeek', 'Qwen'],
         },
         {
           id: 'local',
@@ -824,20 +840,26 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       milestones: [
         {
           badge: 'Current',
-          version: 'v1.5.5',
+          version: 'v1.5.6',
           highlights: [
-            'EPUB 3 e-book export (auto cover, dark/light & SVG math)',
-            'Cross-paper Ask AI Scope & custom prompt templates',
-            'Multi-engine citation candidate import & local citation tree',
+            'Library Search (Ctrl+K) & optional local semantic model',
+            'Unlimited Literature Matrix & Must-Read Radar',
+            'Formula Inspector (hover, Σ steps) & side-by-side bilingual',
           ],
           current: true,
         },
         {
+          version: 'v1.5.5',
+          highlights: [
+            'EPUB 3 e-book export & cross-paper Ask AI Scope',
+            'Multi-engine citation import & local citation tree',
+          ],
+        },
+        {
           version: 'v1.5.4',
           highlights: [
-            'Auto-cropped figures & right-dock reference',
-            'MinerU PDF parser (Cloud / Local self-hosted)',
-            'Single-table reparse & custom translation prompts',
+            'Auto-cropped figures, side dock & table reparse',
+            'MinerU PDF parser (Cloud & Local self-hosted)',
           ],
         },
         {
@@ -849,19 +871,29 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
           highlights: ['Stickers, multi-tab bar & split windows', 'Deep audit & interactive mindmap'],
         },
         {
-          version: 'v1.5.0 – v1.5.1',
-          highlights: ['Interactive reading path & Quick Peek', 'Mouse ink & Zotero batch import'],
-        },
-        {
-          version: 'v1.4.2 – v1.4.6',
+          version: 'v1.4.2 – v1.5.1',
           highlights: [
-            'Research workspace & OpenAlex discovery launch',
-            'AI Smart Annotations, Docker & Linux AppImage',
+            'OpenAlex discovery, reading paths & Quick Peek',
+            'Ink notes, AI annotations & Docker / AppImage',
           ],
         },
       ],
       issuesTitle: 'Verifiable Community Issue Fixes',
       issues: [
+        {
+          id: 'ISSUE #16 · Closed / Resolved',
+          status: 'v1.5.6 · Translation',
+          title: 'Fixed Untranslated Body Sections & Added Retranslate Pages',
+          desc: 'Prevented table-of-contents References entries from being misdetected as the bibliography start, and added "Retranslate specific pages…" while preserving existing notes and highlights.',
+          url: 'https://github.com/YuriyLin/PaperRead/issues/16',
+        },
+        {
+          id: 'ISSUE #15 · Closed / Resolved',
+          status: 'v1.5.6 · PDF Reader',
+          title: 'Sharp Display-Resolution PDF Re-Rendering on Zoom',
+          desc: 'Original PDF pages now re-render cleanly according to display pixel density when zoomed in, keeping dense mathematical formulas and multi-column tables crisp.',
+          url: 'https://github.com/YuriyLin/PaperRead/issues/15',
+        },
         {
           id: 'ISSUE #6 · Closed / Resolved',
           status: 'Linux / Firefox',
@@ -904,7 +936,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       eyebrow: 'INSTALLATION & QUICK START',
       title: 'Cross-Platform Desktop & Self-Hosted Docker Setup',
       descPrefix:
-        'Latest stable release: v1.5.5. Available for Windows, macOS, Linux, and Docker with built-in update notifications.',
+        'Latest stable release: v1.5.6. Available for Windows, macOS, Linux, and Docker with built-in update notifications.',
       detectedPrefix: 'Detected OS:',
       copyBtn: 'Copy Command',
       copiedBtn: 'Copied',
