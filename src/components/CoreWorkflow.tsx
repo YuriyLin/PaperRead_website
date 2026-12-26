@@ -21,10 +21,10 @@ const STAGE_FEATURE_DEMOS: Record<
       labelZh: string;
       labelEn: string;
       src: string;
+      srcEn?: string;
       captionZh: string;
       captionEn: string;
-      fit?: 'cover' | 'contain';
-      darkBg?: boolean;
+      device?: 'ipad';
     }>;
   }>
 > = {
@@ -50,9 +50,29 @@ const STAGE_FEATURE_DEMOS: Record<
     {
       src: `${import.meta.env.BASE_URL}assets/aistudio/image_749208df.png`,
       captionZh:
-        '必讀雷達、文末引用一鍵入庫與本地引用樹：自動找出被庫內多篇論文引用卻尚未收錄的文獻直接入庫，並整合 Crossref／arXiv／OpenAlex／Semantic Scholar 候選比對與落地頁 PDF 解析',
+        '必讀雷達、文末引用一鍵入庫與本機引用樹：自動找出被庫內多篇論文引用卻尚未收錄的文獻直接入庫，並整合 Crossref／arXiv／OpenAlex／Semantic Scholar 候選比對與落地頁 PDF 解析',
       captionEn:
         'Must-Read Radar, Citations drawer & one-click import: discover uncollected papers cited across your library and resolve DOI, arXiv & landing-page PDFs across four academic engines',
+      altViews: [
+        {
+          labelZh: '必讀雷達',
+          labelEn: 'Must-Read Radar',
+          src: `${import.meta.env.BASE_URL}assets/aistudio/radar_fc9f7bf1.png`,
+          captionZh:
+            '必讀雷達自動找出被庫內多篇論文引用卻尚未收錄的文獻，可依共引門檻與年份篩選，直接「一鍵入庫」或加入候選。',
+          captionEn:
+            'Must-Read Radar finds uncollected papers cited across your library; filter by co-citation count and year, then import or queue them directly.',
+        },
+        {
+          labelZh: '文末引用入庫',
+          labelEn: 'Citations Drawer',
+          src: `${import.meta.env.BASE_URL}assets/aistudio/image_749208df.png`,
+          captionZh:
+            '左側「引用」抽屜列出本文引用的文獻與庫中引用它的論文，每筆參考文獻都可直接「加入文獻庫」。',
+          captionEn:
+            'The Citations drawer lists the references of the current paper and the library papers citing it, each with a one-click import.',
+        },
+      ],
     },
   ],
   '02': [
@@ -68,6 +88,36 @@ const STAGE_FEATURE_DEMOS: Record<
         '雙語左右並排、公式透視與原頁清晰放大：支援左右雙語排列與「重譯指定頁」；滑鼠懸停公式符號即顯示論文定義並標記全文，點選 Σ 可由 AI 拆解計算步驟',
       captionEn:
         'Side-by-side bilingual layout, Formula Inspector & crisp PDF zoom: hover any equation symbol for context-aware definitions, click Σ for AI step breakdowns, or retranslate specific pages',
+      altViews: [
+        {
+          labelZh: '雙語＋公式',
+          labelEn: 'Bilingual',
+          src: `${import.meta.env.BASE_URL}paperread/readingpage.jpg`,
+          srcEn: `${import.meta.env.BASE_URL}assets/aistudio/readingpage_0e301299.png`,
+          captionZh:
+            '譯文與原文左右並排；滑鼠懸停公式符號即顯示論文中的定義，並標記全文出現的同一符號。',
+          captionEn:
+            'Translation and original side by side; hover any equation symbol to see its definition from the paper and mark every occurrence.',
+        },
+        {
+          labelZh: 'Σ 拆解',
+          labelEn: 'Σ Breakdown',
+          src: `${import.meta.env.BASE_URL}assets/aistudio/sigma_23fb1105.png`,
+          captionZh:
+            '點選公式旁的 Σ，由 AI 依論文內容逐步拆解計算過程與各符號的意義。',
+          captionEn:
+            'Click Σ beside an equation for an AI breakdown of each calculation step and symbol based on the paper.',
+        },
+        {
+          labelZh: 'PDF 原頁',
+          labelEn: 'PDF Page',
+          src: `${import.meta.env.BASE_URL}assets/aistudio/image_67d7923c.png`,
+          captionZh:
+            '右側同步顯示 PDF 原頁，放大時依螢幕解析度重新繪製，公式與表格保持清晰。',
+          captionEn:
+            'The original PDF page follows on the right and re-renders at display resolution on zoom, so equations and tables stay crisp.',
+        },
+      ],
     },
     {
       src: `${import.meta.env.BASE_URL}assets/aistudio/image_0bdf0301.png`,
@@ -104,10 +154,10 @@ const STAGE_FEATURE_DEMOS: Record<
       ],
     },
     {
-      src: `${import.meta.env.BASE_URL}assets/aistudio/handwrite_sticker_32fe6077.png`,
+      src: `${import.meta.env.BASE_URL}paperread/handwrite.jpg`,
       srcEn: `${import.meta.env.BASE_URL}assets/aistudio/handwrite_sticker_32fe6077.png`,
       captionZh:
-        '手寫、貼紙整合工具列與視覺標註：貼紙併入手寫工具列操作更直覺，支援多色畫筆手寫、螢光重點與側邊欄筆記',
+        '手寫、貼紙整合工具列與視覺標註：貼紙併入手寫工具列操作更直覺，支援多色畫筆手寫、螢光重點與側欄筆記',
       captionEn:
         'Unified handwriting & sticker toolbar with multi-color ink, built-in sticker packs, highlights, and margin notes',
     },
@@ -115,6 +165,26 @@ const STAGE_FEATURE_DEMOS: Record<
       src: `${import.meta.env.BASE_URL}assets/aistudio/image_1e761dc0.png`,
       captionZh: '匯入論文與 Zotero 單向同步：支援資料夾／Zotero 遷移與本機資料夾單向 PDF 同步（保留既有筆記與進度）',
       captionEn: 'Paper import & Zotero one-way folder sync preserving existing notes and reading progress',
+      altViews: [
+        {
+          labelZh: '全螢幕筆記',
+          labelEn: 'Full-Screen Notes',
+          src: `${import.meta.env.BASE_URL}assets/aistudio/notes_fullscreen_984d6a00.png`,
+          captionZh:
+            '筆記可展開為全螢幕工作區，左右或上下雙開編輯與 Markmap 心智圖，內容自動儲存。',
+          captionEn:
+            'Expand notes into a full-screen workspace with the editor and Markmap side by side or stacked, saved automatically.',
+        },
+        {
+          labelZh: '匯入與 Zotero 同步',
+          labelEn: 'Import & Zotero Sync',
+          src: `${import.meta.env.BASE_URL}assets/aistudio/image_1e761dc0.png`,
+          captionZh:
+            '匯入論文視窗支援 PDF、整個資料夾與 Zotero 文獻庫遷移，並可單向同步本機 Zotero 資料夾的 PDF。',
+          captionEn:
+            'Import PDFs, whole folders, or a Zotero library, and sync PDFs one way from a local Zotero folder.',
+        },
+      ],
     },
   ],
   '03': [
@@ -128,9 +198,29 @@ const STAGE_FEATURE_DEMOS: Record<
     {
       src: `${import.meta.env.BASE_URL}assets/aistudio/image_9878a0d8.png`,
       captionZh:
-        '深度剖析報告與文獻矩陣（無篇數上限）：AI 附原文依據自動填入空白格且不覆蓋手動修改，可產出綜述報告並匯出 CSV、Markdown 或 Obsidian',
+        '深度剖析報告與文獻矩陣：AI 附原文依據自動填入空白格且不覆蓋手動修改，可產出綜述報告並匯出 CSV、Markdown 或 Obsidian',
       captionEn:
-        'Deep Audit & unlimited Literature Matrix: AI fills blank cells with grounded citations while preserving manual edits, plus synthesis reports and CSV / Markdown / Obsidian export',
+        'Deep Audit & Literature Matrix: AI fills blank cells with grounded citations while preserving manual edits, plus synthesis reports and CSV / Markdown / Obsidian export',
+      altViews: [
+        {
+          labelZh: '文獻矩陣',
+          labelEn: 'Literature Matrix',
+          src: `${import.meta.env.BASE_URL}assets/aistudio/matrix_f8ec4687.png`,
+          captionZh:
+            '文獻矩陣逐篇整理研究問題、核心方法與限制，每格附原文頁碼依據，可手動編修並產生綜述報告。',
+          captionEn:
+            'The Literature Matrix summarizes problems, methods, and limitations per paper with page-level evidence, manual edits, and synthesis reports.',
+        },
+        {
+          labelZh: '深度剖析報告',
+          labelEn: 'Deep Audit',
+          src: `${import.meta.env.BASE_URL}assets/aistudio/image_9878a0d8.png`,
+          captionZh:
+            '單篇論文的深度剖析報告逐項核對主張與實證，並附章節與表格出處，可直接複製 Markdown。',
+          captionEn:
+            'The Deep Audit report checks each claim against its evidence with section and table references, ready to copy as Markdown.',
+        },
+      ],
     },
     {
       src: `${import.meta.env.BASE_URL}assets/aistudio/image_ac7195c3.png`,
@@ -145,7 +235,7 @@ const STAGE_FEATURE_DEMOS: Record<
           labelEn: 'Scope & Jump-Back',
           src: `${import.meta.env.BASE_URL}assets/aistudio/image_ac7195c3.png`,
           captionZh:
-            '問 AI 支援指定「參考範圍」（當前論文或手動選擇多篇論文）並附引文依據與「返回剛才讀的地方」按鈕，同時支援附加檔案與公式輸入。',
+            '問 AI 支援指定「參考範圍」（目前論文或手動選擇多篇論文）並附引文依據與「返回剛才讀的地方」按鈕，同時支援附加檔案與公式輸入。',
           captionEn:
             'Select single or multi-paper Reference Scope in Ask AI with source links, attachment support, and one-click return to your last scroll spot.',
         },
@@ -154,7 +244,7 @@ const STAGE_FEATURE_DEMOS: Record<
           labelEn: 'Hover Preview',
           src: `${import.meta.env.BASE_URL}assets/aistudio/image_0bb465f8.png`,
           captionZh:
-            '將游標移至 AI 回答中的表格、章節或公式交叉引用（如 表 4、第 5.4 節）即可即時懸停預覽內容，點擊直達原文核對。',
+            '將游標移至 AI 回答中的表格、章節或公式交叉引用（如 表 4、第 5.4 節）即可即時懸停預覽內容，點一下直達原文核對。',
           captionEn:
             'Hover any figure, table, or equation reference inside AI replies for an instant preview card before clicking through.',
         },
@@ -209,7 +299,7 @@ const STAGE_FEATURE_DEMOS: Record<
             'EPUB 3 淺色模式實機效果：透過 ziamath 離線渲染向量 SVG 數學公式，完整保留多色螢光筆標註與行內附註。',
           captionEn:
             'EPUB 3 light theme: offline SVG math equations via ziamath with preserved multi-color highlights and popup footnotes.',
-          fit: 'contain',
+          device: 'ipad',
         },
         {
           labelZh: 'EPUB 深色閱讀',
@@ -219,8 +309,7 @@ const STAGE_FEATURE_DEMOS: Record<
             'EPUB 3 深色模式自動適配表格框線、數學公式與多色螢光筆對比，平板與夜間閱讀同樣清晰護眼。',
           captionEn:
             'EPUB 3 dark theme automatically adapts table borders, math symbols, and highlight contrast for comfortable night reading.',
-          fit: 'contain',
-          darkBg: true,
+          device: 'ipad',
         },
       ],
     },
@@ -244,11 +333,8 @@ export function CoreWorkflow({
   const demos = STAGE_FEATURE_DEMOS[activeStepId];
   const currentDemo = demos[featureIndex] || demos[0];
   const activeAltView = currentDemo.altViews?.[subViewIndex] || currentDemo.altViews?.[0];
-  const currentDemoSrc = activeAltView
-    ? activeAltView.src
-    : lang === 'en' && currentDemo.srcEn
-    ? currentDemo.srcEn
-    : currentDemo.src;
+  const activeShot = activeAltView ?? currentDemo;
+  const currentDemoSrc = lang === 'en' && activeShot.srcEn ? activeShot.srcEn : activeShot.src;
   const currentDemoCaption = activeAltView
     ? lang === 'zh'
       ? activeAltView.captionZh
@@ -256,8 +342,8 @@ export function CoreWorkflow({
     : lang === 'zh'
     ? currentDemo.captionZh
     : currentDemo.captionEn;
-  const isContainFit = activeAltView?.fit === 'contain';
-  const isDarkPreviewBg = Boolean(activeAltView?.darkBg);
+  const isIpadView = activeAltView?.device === 'ipad';
+  const isEpubFeature = Boolean(currentDemo.altViews?.some((view) => view.device === 'ipad'));
 
   const handleStepSelect = (id: '01' | '02' | '03' | '04') => {
     onSelectStep(id);
@@ -447,7 +533,7 @@ status: archived
                     </div>
                   )}
 
-                  {!(activeStepId === '04' && stage04View === 'markdown') && (
+                  {!isEpubFeature && !(activeStepId === '04' && stage04View === 'markdown') && (
                     <button
                       type="button"
                       onClick={() =>
@@ -492,7 +578,7 @@ status: archived
                   </pre>
                   <div className="mt-4 border-t border-white/10 pt-2.5 text-[11px] text-slate-400">
                     {lang === 'zh'
-                      ? '自動生成 YAML Frontmatter 與 [[WikiLinks]]，無縫匯入 Obsidian 知識圖譜。'
+                      ? '自動產生 YAML Frontmatter 與 [[WikiLinks]]，無縫匯入 Obsidian 知識圖譜。'
                       : 'Generates YAML frontmatter and [[WikiLinks]] ready for your Obsidian graph.'}
                   </div>
                 </div>
@@ -500,7 +586,7 @@ status: archived
                 <>
                   {activeStepId === '02' && featureIndex === 0 && (
                     <div className="mb-3 rounded-xl border border-[var(--accent-amber)]/40 bg-[var(--bg-surface)] p-3">
-                      <div className="relative aspect-[1280/54] w-full overflow-hidden rounded-lg border border-[var(--border-strong)] bg-[#f6f3ec] shadow-xs">
+                      <div className="relative aspect-[990/52] sm:aspect-[990/46] w-full overflow-hidden rounded-lg border border-[var(--border-strong)] bg-[#f6f3ec] shadow-xs">
                         <img
                           src={`${import.meta.env.BASE_URL}assets/aistudio/image_96b440d9.png`}
                           alt={
@@ -509,11 +595,11 @@ status: archived
                               : 'Cropped Chrome-style multi-tab bar from PaperRead reader'
                           }
                           referrerPolicy="no-referrer"
-                          className="block h-auto w-full object-cover object-top"
+                          className="block h-auto w-[129.3%] max-w-none"
                         />
                         <div
                           aria-hidden="true"
-                          className="pointer-events-none absolute top-[6%] right-[24%] bottom-[6%] left-[0.8%] rounded border-2 border-[var(--accent-amber)] bg-[var(--accent-amber)]/10"
+                          className="pointer-events-none absolute inset-0 rounded-[7px] border sm:border-2 border-[var(--accent-amber)] bg-[var(--accent-amber)]/10"
                         />
                       </div>
                       <div className="mt-2 flex items-center gap-2 pl-3 sm:pl-6">
@@ -546,27 +632,37 @@ status: archived
                     </div>
                   )}
 
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setZoomSrc({
-                        src: currentDemoSrc,
-                        caption: currentDemoCaption,
-                      })
-                    }
-                    className={`group block w-full overflow-hidden rounded-xl border border-[var(--border-subtle)] text-left ${
-                      isDarkPreviewBg ? 'bg-[#171614]' : 'bg-[#f6f3ec]'
-                    }`}
-                  >
-                    <img
-                      src={currentDemoSrc}
-                      alt={currentDemoCaption}
-                      referrerPolicy="no-referrer"
-                      className={`aspect-[16/10] w-full transition-transform duration-300 group-hover:scale-[1.01] ${
-                        isContainFit ? 'object-contain object-center p-2' : 'object-cover object-top'
-                      }`}
-                    />
-                  </button>
+                  {isIpadView ? (
+                    <div className="flex flex-1 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[#f6f3ec] px-4 py-6">
+                      {/* Simulated iPad frame around the e-reader screenshot */}
+                      <div className="w-full max-w-[320px] rounded-[26px] border-2 border-[#5b6b7c] bg-[#0b0d10] p-3 shadow-[0_18px_40px_-12px_rgba(20,24,30,0.45)]">
+                        <img
+                          src={currentDemoSrc}
+                          alt={currentDemoCaption}
+                          referrerPolicy="no-referrer"
+                          className="block h-auto w-full rounded-[14px]"
+                        />
+                      </div>
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setZoomSrc({
+                          src: currentDemoSrc,
+                          caption: currentDemoCaption,
+                        })
+                      }
+                      className="group block w-full overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[#f6f3ec] text-left"
+                    >
+                      <img
+                        src={currentDemoSrc}
+                        alt={currentDemoCaption}
+                        referrerPolicy="no-referrer"
+                        className="aspect-[16/10] w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.01]"
+                      />
+                    </button>
+                  )}
                   <p className="mt-3 text-xs leading-relaxed text-[var(--text-secondary)]">
                     {currentDemoCaption}
                   </p>

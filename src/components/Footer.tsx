@@ -13,13 +13,17 @@ export function Footer({ t }: FooterProps) {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
           {/* Brand Summary */}
           <div>
-            <div className="flex items-center gap-2.5 font-bold text-[var(--text-primary)]">
-              <img
-                src={`${import.meta.env.BASE_URL}paperread/paperread-mark.png`}
-                alt="PaperRead"
-                className="h-7 w-7 shrink-0 object-contain mix-blend-multiply dark:invert dark:mix-blend-screen"
-              />
-              <span className="text-base">PaperRead</span>
+            <div className="flex items-center gap-2.5">
+              <span className="app-brand">
+                <img
+                  src={`${import.meta.env.BASE_URL}paperread/paperread-mark.png`}
+                  alt=""
+                  className="h-[26px] w-[26px] shrink-0 object-contain mix-blend-multiply dark:invert dark:mix-blend-screen"
+                />
+                <span>
+                  Paper<b>Read</b>
+                </span>
+              </span>
               <span className="font-code text-xs font-medium text-[var(--text-muted)]">v1.5.6</span>
             </div>
             <p className="mt-3.5 max-w-sm text-sm leading-relaxed text-[var(--text-secondary)]">

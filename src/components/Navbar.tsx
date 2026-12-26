@@ -84,19 +84,19 @@ export function Navbar({
   return (
     <header className="sticky top-0 z-50 border-b border-[var(--border-subtle)] bg-[var(--bg-page)]/88 backdrop-blur-md transition-colors">
       <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-4 px-6">
-        {/* Left: Real PaperRead Logo & Version */}
+        {/* Left: the same brand mark as the top bar of the app */}
         <a
           href="#top"
-          className="flex shrink-0 items-center gap-2.5 whitespace-nowrap font-bold tracking-tight text-[var(--text-primary)]"
+          aria-label="PaperRead"
+          className="app-brand shrink-0"
         >
           <img
             src={`${import.meta.env.BASE_URL}paperread/paperread-mark.png`}
-            alt="PaperRead"
-            className="h-7 w-7 shrink-0 object-contain mix-blend-multiply dark:invert dark:mix-blend-screen"
+            alt=""
+            className="h-[26px] w-[26px] shrink-0 object-contain mix-blend-multiply dark:invert dark:mix-blend-screen"
           />
-          <span className="text-lg">PaperRead</span>
-          <span className="font-code tabular-nums text-xs font-medium text-[var(--text-muted)]">
-            v1.5.6
+          <span>
+            Paper<b>Read</b>
           </span>
         </a>
 

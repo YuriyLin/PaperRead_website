@@ -259,12 +259,12 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
         '沿用 EasyRead 專案原有的 AI 論文閱讀基礎，包含 PDF 原頁／譯文對照、基本註記及 AI 對話能力，並向原專案與其貢獻者明確致謝。',
       paperreadTitle: 'PaperRead 的擴充方向',
       paperreadDesc:
-        '聚焦研究探索（OpenAlex、閱讀看板、必讀雷達、閱讀路徑）、公式透視與手寫貼紙、全庫語意搜尋（Ctrl+K）、無篇數上限文獻矩陣、Zotero 同步與 Obsidian／EPUB 3 知識整理。',
+        '聚焦研究探索（OpenAlex、閱讀看板、必讀雷達、閱讀路徑）、公式透視與手寫貼紙、全庫語意搜尋（Ctrl+K）、文獻矩陣、Zotero 同步與 Obsidian／EPUB 3 知識整理。',
     },
     workflow: {
       eyebrow: 'CORE WORKFLOW · 01 TO 04',
       title: '四大研究模組互動導覽',
-      desc: '點擊切換四個研究階段與細項功能，右側同步顯示 PaperRead 實際系統畫面與操作預覽。',
+      desc: '點選切換四個研究階段與細項功能，右側同步顯示 PaperRead 實際系統畫面與操作預覽。',
       steps: [
         {
           id: '01',
@@ -274,7 +274,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
           heading: '從「找到相關論文」到「知道下一篇該讀什麼」',
           lead: '將文獻搜尋、候選清單、必讀雷達、引用脈絡與文末參考文獻一鍵入庫整理成連貫流程，並支援非同步背景任務。',
           versionNote:
-            '版本對應｜v1.4.2：探索與看板；v1.5.0：互動路徑地圖；v1.5.5：文末文獻一鍵入庫與本地引用樹；v1.5.6：必讀雷達（挖掘庫內高頻被引漏網文獻）',
+            '版本對應｜v1.4.2：探索與看板；v1.5.0：互動路徑地圖；v1.5.5：文末文獻一鍵入庫與本機引用樹；v1.5.6：必讀雷達（挖掘庫內高頻被引漏網文獻）',
           features: [
             {
               title: '研究探索（OpenAlex 整合）',
@@ -289,7 +289,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
               desc: '從主題或核心論文出發，串聯「背景入門 → 主流方法 → 核心研究 → 前沿延伸」視覺化閱讀順序與推薦理由。',
             },
             {
-              title: '必讀雷達、參考文獻一鍵入庫與本地引用樹',
+              title: '必讀雷達、參考文獻一鍵入庫與本機引用樹',
               desc: '必讀雷達自動找出被庫內多篇論文引用卻尚未收錄的文獻並可直接篩選入庫；左側「引用」抽屜整合四大資料庫候選比對與落地頁 PDF 解析。',
             },
           ],
@@ -306,7 +306,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
           features: [
             {
               title: 'Chrome 風格多分頁標籤列設計',
-              desc: '參考 Chrome 標籤頁設計，多篇論文可於頂部標籤列自由切換並各自保留閱讀位置，也可拖曳成獨立視窗並排比較。',
+              desc: '參考 Chrome 分頁設計，多篇論文可於頂部分頁列自由切換並各自保留閱讀位置，也可拖曳成獨立視窗並排比較。',
             },
             {
               title: '左右雙語對照、公式透視與原頁清晰放大',
@@ -332,17 +332,17 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
           title: '深度剖析與連結',
           shortDesc: 'Ctrl+K 全庫搜尋、文獻矩陣、跨論文問 AI',
           heading: '從單篇理解延伸到跨論文綜合分析，並回到原文核對',
-          lead: '提供全庫關鍵字／語意搜尋（Ctrl+K）、無篇數上限文獻矩陣、長文分桶深度剖析，以及支援指定「參考範圍」與自訂範本的跨論文問 AI。',
+          lead: '提供全庫關鍵字／語意搜尋（Ctrl+K）、文獻矩陣、長文分桶深度剖析，以及支援指定「參考範圍」與自訂範本的跨論文問 AI。',
           versionNote:
-            '版本對應｜v1.5.3：長文防截斷與附加檔案；v1.5.5：跨論文問 AI「參考範圍」與自訂範本；v1.5.6：全庫搜尋（Ctrl+K＋可選本機語意模型）與無篇數上限文獻矩陣',
+            '版本對應｜v1.5.3：長文防截斷與附加檔案；v1.5.5：跨論文問 AI「參考範圍」與自訂範本；v1.5.6：全庫搜尋（Ctrl+K＋可選本機語意模型）與文獻矩陣',
           features: [
             {
               title: '全庫搜尋（Ctrl+K）與本機語意模型',
               desc: '任一頁面按 Ctrl+K（macOS Cmd+K）即可搜尋所有論文、正文、劃線與筆記並直達段落，LaTeX 即時渲染為公式；可選載約 250MB 本機語意模型以相近說法檢索。',
             },
             {
-              title: '深度剖析報告與文獻矩陣（無篇數上限）',
-              desc: '文獻矩陣取代舊版 5 篇限制，AI 附原文依據填入空白格且不覆蓋手動編修，支援產出綜述報告並匯出 CSV／Markdown／Obsidian；同時保留長文分桶深度剖析。',
+              title: '深度剖析報告與文獻矩陣',
+              desc: '文獻矩陣由 AI 附原文依據填入空白格且不覆蓋手動編修，支援產出綜述報告並匯出 CSV／Markdown／Obsidian；另提供長文分桶深度剖析。',
             },
             {
               title: '跨論文問 AI、自訂範本與附加文件',
@@ -362,7 +362,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
           features: [
             {
               title: 'Obsidian、CSV 與 XMind / SVG 匯出',
-              desc: 'Obsidian Vault 改為匯出時才需設定並可隨時更換路徑；自動生成 YAML Frontmatter 與 [[WikiLinks]]，文獻矩陣支援 CSV／Markdown，Markmap 支援 XMind／SVG。',
+              desc: 'Obsidian Vault 改為匯出時才需設定並可隨時更換路徑；自動產生 YAML Frontmatter 與 [[WikiLinks]]，文獻矩陣支援 CSV／Markdown，Markmap 支援 XMind／SVG。',
             },
             {
               title: 'EPUB 3 電子書與離線預渲染匯出',
@@ -375,7 +375,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
     ai: {
       eyebrow: 'FLEXIBLE AI SUPPORT',
       title: '彈性 AI 模型架構，依需求自由配置',
-      desc: '完全不綁定單一模型或訂閱方案，支援本機 CLI 工具、主流雲端 API 與完全離地的本地模型。',
+      desc: '完全不綁定單一模型或訂閱方案，支援本機 CLI 工具、主流雲端 API 與完全離地的本機模型。',
       bannerTitle: 'AI 並非使用 PaperRead 的必要條件',
       bannerDesc:
         '未配置任何模型時，文獻管理、PDF 閱讀、手寫與貼紙註記、Markdown 筆記整理與 Obsidian 匯出依然完全免費且離線可用；僅在使用全文翻譯、AI 問答與深度剖析時才需要模型。',
@@ -384,7 +384,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
         {
           id: 'none',
           kicker: 'Mode 00 · Pure Offline',
-          title: '無 AI 純本地閱讀',
+          title: '無 AI 純本機閱讀',
           desc: '免填任何 API Key，完整離線使用文獻看板、PDF 閱讀、手寫貼紙與知識整理匯出。',
           providers: ['Offline PDF', 'Handwriting', 'Obsidian Export'],
         },
@@ -405,7 +405,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
         {
           id: 'local',
           kicker: 'Mode 03 · Air-Gapped',
-          title: '完全離地本地模型',
+          title: '完全離地本機模型',
           desc: '推論全程不離開本機硬體或內網，適合機密手稿與完全斷網的研究環境。',
           providers: ['Ollama', 'LM Studio'],
         },
@@ -414,10 +414,10 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       mineru: {
         eyebrow: 'PDF STRUCTURE ENGINE · MINERU (OPTIONAL · v1.5.4)',
         title: '整合 MinerU 輕量、高精度的 PDF 結構解析引擎',
-        desc: '先由 MinerU 精準擷取數學公式（LaTeX）、跨欄與合併儲存格表格及圖片座標，再交由模型純文字翻譯；支援雲端與本地自架自由切換。',
+        desc: '先由 MinerU 精準擷取數學公式（LaTeX）、跨欄與合併儲存格表格及圖片座標，再交由模型純文字翻譯；支援雲端與本機自架自由切換。',
         efficiencyNote:
           '大幅提高文獻翻譯速度並顯著減少 LLM Token 消耗（搭配本機參考文獻解析，純文獻頁更不額外耗費 Token）。',
-        localTitle: '本地自架模式（Local / 內網）',
+        localTitle: '本機自架模式（Local / 內網）',
         localDesc:
           '於本機或內網執行，省去檔案上傳與排隊延遲（搭配 GPU 速度最快），資料完全不外流，適合機密手稿。',
         cloudTitle: '雲端解析模式（mineru.net）',
@@ -442,7 +442,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
           version: 'v1.5.6',
           highlights: [
             '全庫搜尋（Ctrl+K）與選配本機語意模型',
-            '文獻矩陣（無篇數上限）與必讀雷達',
+            '文獻矩陣與必讀雷達',
             '公式透視（符號定義、Σ 拆解）與左右雙語',
           ],
           current: true,
@@ -451,14 +451,14 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
           version: 'v1.5.5',
           highlights: [
             'EPUB 3 電子書匯出與跨論文問 AI 參考範圍',
-            '多引擎文獻候選比對一鍵入庫與本地引用樹',
+            '多引擎文獻候選比對一鍵入庫與本機引用樹',
           ],
         },
         {
           version: 'v1.5.4',
           highlights: [
             '圖片自動裁切、右側側欄對照與單表重解析',
-            '整合 MinerU 結構解析（雲端／本地自架）',
+            '整合 MinerU 結構解析（雲端／本機自架）',
           ],
         },
         {
@@ -490,7 +490,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
           id: 'ISSUE #15 · 已關閉／完成',
           status: 'v1.5.6 · PDF 閱讀器',
           title: 'PDF 原頁放大依螢幕解析度重新繪製',
-          desc: '修正放大檢視 PDF 原文頁時影像模糊的問題，改為依據當前螢幕解析度即時重繪，讓細小公式符號與多欄表格維持清晰銳利。',
+          desc: '修正放大檢視 PDF 原文頁時影像模糊的問題，改為依據目前螢幕解析度即時重繪，讓細小公式符號與多欄表格維持清晰銳利。',
           url: 'https://github.com/YuriyLin/PaperRead/issues/15',
         },
         {
@@ -549,7 +549,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
     privacy: {
       eyebrow: 'DATA & PRIVACY',
       title: '資料隱私與開放本機目錄結構',
-      desc: '點擊左側資料夾與檔案節點，直接檢視 PaperRead 在本機磁碟中如何以開放格式管理你的研究資料。',
+      desc: '點選左側資料夾與檔案節點，直接檢視 PaperRead 在本機磁碟中如何以開放格式管理你的研究資料。',
       treeLabel: 'Local Workspace Directory',
       previewHint: '點選左側任意檔案預覽開放格式內容',
       points: [
@@ -602,7 +602,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       brandSuffix: 'AI Academic Research & Paper Reading Workspace',
       headline: 'A Local-First Personal Research Workspace from Discovery to Knowledge',
       subtitle:
-        'Built upon EasyRead, unifying OpenAlex discovery, Must-Read Radar, bilingual Formula Inspector, Ctrl+K semantic search, unlimited Literature Matrix, and Obsidian / EPUB 3 export in one local workspace.',
+        'Built upon EasyRead, unifying OpenAlex discovery, Must-Read Radar, bilingual Formula Inspector, Ctrl+K semantic search, Literature Matrix, and Obsidian / EPUB 3 export in one local workspace.',
       ctaDesktop: 'Download Desktop (v1.5.6)',
       ctaDocker: 'Docker Quick Deploy',
       ctaGithub: 'Browse GitHub',
@@ -660,7 +660,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
         'Builds upon EasyRead’s core AI paper reading foundation—PDF original/translation alignment, foundational annotations, and AI chat—with explicit credit to upstream authors.',
       paperreadTitle: 'PaperRead Extensions',
       paperreadDesc:
-        'Expands into literature discovery (OpenAlex, Kanban, Must-Read Radar, reading paths), Formula Inspector, ink & stickers, Ctrl+K semantic search, unlimited Literature Matrix, Zotero sync, and Obsidian / EPUB 3 export.',
+        'Expands into literature discovery (OpenAlex, Kanban, Must-Read Radar, reading paths), Formula Inspector, ink & stickers, Ctrl+K semantic search, Literature Matrix, Zotero sync, and Obsidian / EPUB 3 export.',
     },
     workflow: {
       eyebrow: 'CORE WORKFLOW · 01 TO 04',
@@ -733,17 +733,17 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
           title: 'Analyze & Connect',
           shortDesc: 'Ctrl+K Search, Literature Matrix, Scope Q&A',
           heading: 'Move from single-paper reading to cross-paper synthesis',
-          lead: 'Run Ctrl+K library & local semantic search, build unlimited Literature Matrices with grounded evidence, run bucketed deep audits, and ask across multiple papers.',
+          lead: 'Run Ctrl+K library & local semantic search, build Literature Matrices with grounded evidence, run bucketed deep audits, and ask across multiple papers.',
           versionNote:
-            'Releases | v1.5.3: Bucketed Audits & Attachments; v1.5.5: Cross-Paper Ask AI Scope & Templates; v1.5.6: Ctrl+K Library Search (Optional Semantic Model) & Unlimited Literature Matrix',
+            'Releases | v1.5.3: Bucketed Audits & Attachments; v1.5.5: Cross-Paper Ask AI Scope & Templates; v1.5.6: Ctrl+K Library Search (Optional Semantic Model) & Literature Matrix',
           features: [
             {
               title: 'Library Search (Ctrl+K) & Local Semantic Model',
               desc: 'Press Ctrl+K (Cmd+K on macOS) anywhere to search papers, prose, highlights, and notes with rendered LaTeX equations; optionally download a ~250MB local semantic model.',
             },
             {
-              title: 'Deep Audit & Unlimited Literature Matrix',
-              desc: 'Replaces the old 5-paper comparison limit—AI fills blank matrix cells with source citations without overwriting manual edits, generates synthesis reports, and exports CSV/Markdown/Obsidian.',
+              title: 'Deep Audit & Literature Matrix',
+              desc: 'AI fills blank matrix cells with source citations without overwriting manual edits, generates synthesis reports, and exports CSV/Markdown/Obsidian.',
             },
             {
               title: 'Cross-Paper Ask AI, Custom Templates & Files',
@@ -843,7 +843,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
           version: 'v1.5.6',
           highlights: [
             'Library Search (Ctrl+K) & optional local semantic model',
-            'Unlimited Literature Matrix & Must-Read Radar',
+            'Literature Matrix & Must-Read Radar',
             'Formula Inspector (hover, Σ steps) & side-by-side bilingual',
           ],
           current: true,

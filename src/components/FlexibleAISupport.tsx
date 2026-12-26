@@ -91,7 +91,7 @@ export function FlexibleAISupport({ lang, t }: FlexibleAISupportProps) {
   const mineruShots = {
     settings: {
       src: `${import.meta.env.BASE_URL}assets/aistudio/image_5392148a.png`,
-      titleZh: '設定頁整合 MinerU PDF 結構解析（支援雲端／本地切換、連線測試與單頁實測）',
+      titleZh: '設定頁整合 MinerU PDF 結構解析（支援雲端／本機切換、連線測試與單頁實測）',
       titleEn: 'MinerU PDF Structure Parser in Settings (Cloud / Local toggle, connection test & 1-page preview)',
     },
     overview: {
@@ -241,7 +241,7 @@ export function FlexibleAISupport({ lang, t }: FlexibleAISupportProps) {
           {previewView === 'ui' ? (
             <div className="bg-[var(--bg-surface-2)]/70 p-4 sm:p-6">
               <div className="mx-auto max-w-3xl overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-sm">
-                {/* Modal Top Tabs: 設定 / 模型 / 閱讀 / 側邊欄 / 快捷鍵 */}
+                {/* Modal Top Tabs: 設定 / 模型 / 閱讀 / 側欄 / 快捷鍵 */}
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] px-6 py-4">
                   <div className="flex flex-wrap items-center gap-5">
                     <span className="text-base font-extrabold text-[var(--text-primary)]">
@@ -255,7 +255,7 @@ export function FlexibleAISupport({ lang, t }: FlexibleAISupportProps) {
                         {lang === 'zh' ? '閱讀' : 'Reading'}
                       </span>
                       <span className="pb-1 text-[var(--text-muted)]">
-                        {lang === 'zh' ? '側邊欄' : 'Sidebar'}
+                        {lang === 'zh' ? '側欄' : 'Sidebar'}
                       </span>
                       <span className="pb-1 text-[var(--text-muted)]">
                         {lang === 'zh' ? '快捷鍵' : 'Shortcuts'}
@@ -264,7 +264,7 @@ export function FlexibleAISupport({ lang, t }: FlexibleAISupportProps) {
                   </div>
                   <span className="font-code text-[11px] text-[var(--text-muted)]">
                     {lang === 'zh'
-                      ? '點擊模型卡片體驗切換預設任務模型'
+                      ? '點選模型卡片體驗切換預設任務模型'
                       : 'Click cards to switch Translation / Ask AI roles'}
                   </span>
                 </div>

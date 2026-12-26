@@ -47,7 +47,7 @@ const DEMO_GROUPS: Record<MockupTab, DemoShot[]> = {
       src: `${import.meta.env.BASE_URL}paperread/readingpage.jpg`,
       srcEn: `${import.meta.env.BASE_URL}assets/aistudio/readingpage_0e301299.png`,
       captionZh:
-        '支援上下與左右並排雙語對照，搭配公式透視（符號懸停定義與 Σ 步驟拆解），點擊即可核對原文。',
+        '支援上下與左右並排雙語對照，搭配公式透視（符號懸停定義與 Σ 步驟拆解），點一下即可核對原文。',
       captionEn:
         'Side-by-side or stacked bilingual reading with Formula Inspector (hover symbol definitions & Σ step breakdown).',
     },
@@ -67,7 +67,7 @@ const DEMO_GROUPS: Record<MockupTab, DemoShot[]> = {
       labelEn: 'Multi-Tab Reading Bar',
       src: `${import.meta.env.BASE_URL}assets/aistudio/image_96b440d9.png`,
       captionZh:
-        '參考 Chrome 標籤頁設計，多篇論文自由切換並保留各自閱讀進度，亦可拖曳成獨立視窗並排比較。',
+        '參考 Chrome 分頁設計，多篇論文自由切換並保留各自閱讀進度，亦可拖曳成獨立視窗並排比較。',
       captionEn:
         'Chrome-style paper tabs preserve each paper’s reading position and detach into independent comparison windows.',
     },
@@ -111,7 +111,7 @@ const DEMO_GROUPS: Record<MockupTab, DemoShot[]> = {
       labelEn: 'One-Click Citation Import',
       src: `${import.meta.env.BASE_URL}assets/aistudio/image_749208df.png`,
       captionZh:
-        '左側抽屜展開本地引用樹並搭配「必讀雷達」挖掘庫內高頻被引文獻，支援多引擎比對一鍵加入文獻庫。',
+        '左側抽屜展開本機引用樹並搭配「必讀雷達」挖掘庫內高頻被引文獻，支援多引擎比對一鍵加入文獻庫。',
       captionEn:
         'Browse local citation trees, uncover missing high-impact papers via Must-Read Radar, and import references in one click.',
     },
@@ -124,7 +124,7 @@ const DEMO_GROUPS: Record<MockupTab, DemoShot[]> = {
       src: `${import.meta.env.BASE_URL}paperread/handwrite.jpg`,
       srcEn: `${import.meta.env.BASE_URL}assets/aistudio/handwrite_sticker_32fe6077.png`,
       captionZh:
-        '支援多色畫筆手寫標註、螢光重點、文字方塊與雙側邊欄閱讀筆記，完整保留閱讀當下的思考脈絡。',
+        '支援多色畫筆手寫標註、螢光重點、文字方塊與兩側欄位閱讀筆記，完整保留閱讀當下的思考脈絡。',
       captionEn:
         'Multi-color freehand ink strokes, highlights, and margin notes preserve your thoughts right on the paper.',
     },
@@ -135,7 +135,7 @@ const DEMO_GROUPS: Record<MockupTab, DemoShot[]> = {
       src: `${import.meta.env.BASE_URL}paperread/sticker.jpg`,
       srcEn: `${import.meta.env.BASE_URL}assets/aistudio/notation_9a7b31c8.png`,
       captionZh:
-        '內建 Mega Doodles / Lucide / Feather 貼紙素材與套索群組拖曳，搭配側邊欄原文釋義整理。',
+        '內建 Mega Doodles / Lucide / Feather 貼紙素材與套索群組拖曳，搭配側欄原文釋義整理。',
       captionEn:
         'Built-in Mega Doodles, Lucide, and Feather stickers with lasso grouping alongside inline explanations.',
     },
@@ -148,7 +148,7 @@ const DEMO_GROUPS: Record<MockupTab, DemoShot[]> = {
       src: `${import.meta.env.BASE_URL}paperread/mindmap.jpg`,
       srcEn: `${import.meta.env.BASE_URL}assets/aistudio/mindmap_28437af2.png`,
       captionZh:
-        '自動梳理研究問題、核心方法、實驗基準與研究限制，點擊即可全覽整篇論文的邏輯骨幹。',
+        '自動梳理研究問題、核心方法、實驗基準與研究限制，點一下即可全覽整篇論文的邏輯骨幹。',
       captionEn:
         'Automatically maps problem statements, core methods, benchmarks, and limitations into an interactive mindmap.',
     },
@@ -214,8 +214,8 @@ const ORBIT_NODES: OrbitNodeMeta[] = [
     titleEn: 'Analyze',
     subZh: 'Ctrl+K 搜尋 · 文獻矩陣 · 問 AI',
     subEn: 'Ctrl+K · Matrix · Ask AI',
-    detailZh: '支援全庫關鍵字／語意搜尋（Ctrl+K）、無篇數上限文獻矩陣、心智圖與跨論文引文問答。',
-    detailEn: 'Search every paper via Ctrl+K (with optional local semantic model), build unlimited Literature Matrices, and map ideas.',
+    detailZh: '支援全庫關鍵字／語意搜尋（Ctrl+K）、文獻矩陣、心智圖與跨論文引文問答。',
+    detailEn: 'Search every paper via Ctrl+K (with optional local semantic model), build Literature Matrices, and map ideas.',
     thumb: `${import.meta.env.BASE_URL}paperread/mindmap.jpg`,
     thumbEn: `${import.meta.env.BASE_URL}assets/aistudio/mindmap_28437af2.png`,
     tag: 'Ctrl+K + Matrix',
@@ -685,7 +685,7 @@ export function HeroWorkspace({
                   }
                   className="group relative block w-full overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[#f6f3ec] text-left focus-visible:outline-2 focus-visible:outline-[var(--accent-indigo)]"
                   aria-label={
-                    lang === 'zh' ? '點擊放大檢視 PaperRead 實際畫面' : 'Click to enlarge screenshot'
+                    lang === 'zh' ? '點一下放大檢視 PaperRead 實際畫面' : 'Click to enlarge screenshot'
                   }
                 >
                   <img
@@ -742,14 +742,14 @@ export function HeroWorkspace({
                           </svg>
                           <span className="font-code text-[11px] font-semibold text-[var(--accent-amber)]">
                             {lang === 'zh'
-                              ? 'Chrome 風格標籤頁 · 自由切換保留進度'
+                              ? 'Chrome 風格分頁 · 自由切換保留進度'
                               : 'Chrome-Style Tabs · Keep Each Paper Position'}
                           </span>
                         </div>
 
                         <p className="mt-2.5 text-xs leading-relaxed text-[var(--text-secondary)]">
                           {lang === 'zh'
-                            ? '考量閱讀論文時常需來回比較不同研究的方法與結果，參考 Chrome 標籤頁設計，讓多篇論文自由切換並各自保留閱讀位置，隨時接續上次進度。'
+                            ? '考量閱讀論文時常需來回比較不同研究的方法與結果，參考 Chrome 分頁設計，讓多篇論文自由切換並各自保留閱讀位置，隨時接續上次進度。'
                             : 'Inspired by Chrome tabs, switch effortlessly between papers while preserving each paper’s scroll and reading progress.'}
                         </p>
                       </div>
@@ -763,7 +763,7 @@ export function HeroWorkspace({
                               src: `${import.meta.env.BASE_URL}assets/aistudio/image_b423a164.png`,
                               title:
                                 lang === 'zh'
-                                  ? '拖曳標籤頁成獨立視窗 · 左右並排比較兩篇論文'
+                                  ? '拖曳分頁成獨立視窗 · 左右並排比較兩篇論文'
                                   : 'Dragged Independent Windows · Side-by-Side Comparison',
                             })
                           }
@@ -773,7 +773,7 @@ export function HeroWorkspace({
                             src={`${import.meta.env.BASE_URL}assets/aistudio/image_b423a164.png`}
                             alt={
                               lang === 'zh'
-                                ? '將標籤頁拖曳成獨立視窗，左右並排比較兩篇論文實機畫面'
+                                ? '將分頁拖曳成獨立視窗，左右並排比較兩篇論文實機畫面'
                                 : 'Detached independent PaperRead windows comparing two papers side by side'
                             }
                             referrerPolicy="no-referrer"
@@ -786,7 +786,7 @@ export function HeroWorkspace({
                             {lang === 'zh' ? '拖曳成獨立視窗並排比較 · ' : 'Detach & Compare Side-by-Side · '}
                           </span>
                           {lang === 'zh'
-                            ? '直接將標籤頁拖曳成獨立視窗，左右並排比較兩篇論文的研究方法與實驗結果，實現更進階的分析與頁面操作。'
+                            ? '直接將分頁拖曳成獨立視窗，左右並排比較兩篇論文的研究方法與實驗結果，實現更進階的分析與頁面操作。'
                             : 'Drag any tab out into its own independent window to compare two papers side by side for deeper cross-analysis.'}
                         </p>
                       </div>

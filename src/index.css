@@ -68,6 +68,30 @@
   font-family: 'Source Serif 4', Georgia, 'Noto Sans TC', serif;
 }
 
+/* Same type, spacing and colors as .brand in the PaperRead app */
+.app-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font: 600 18px/1 'Noto Serif TC', 'Source Serif 4', Georgia, serif;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  color: #23211d;
+}
+
+.app-brand b {
+  font-weight: inherit;
+  color: #2d6173;
+}
+
+.dark .app-brand {
+  color: #ddd7cb;
+}
+
+.dark .app-brand b {
+  color: #86b8c9;
+}
+
 .font-code {
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 }
