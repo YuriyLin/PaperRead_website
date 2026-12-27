@@ -1,6 +1,6 @@
 # PaperRead Official Website
 
-Official introduction and interactive tour website (Single Page Application) for the open-source local-first AI research workspace **[PaperRead](https://github.com/YuriyLin/PaperRead)** (`v1.5.6`).
+Official introduction website (Single Page Application) for the open-source local-first AI research workspace **[PaperRead](https://github.com/YuriyLin/PaperRead)** (`v1.5.6`).
 
 繁體中文｜English bilingual interface with **Paper Light Mode** and **Dark Mode** switching.
 
@@ -8,20 +8,20 @@ Official introduction and interactive tour website (Single Page Application) for
 
 ## Features
 
-- **Interactive Hero & Live Workspace Mockup**: Kinetic 4-stage research pipeline (`Discover` → `Read & Ink` → `Analyze` → `Organize`) paired with interactive tabs and full-screen lightbox previews of real PaperRead interfaces (`readingpage.jpg`, `researchspace.jpg`, `route.jpg`, `handwrite.jpg`, `sticker.jpg`, `mindmap.jpg`, `image_ac7195c3.png`).
-- **Pain Points & Open-Source Attribution**: Contrasts traditional fragmented research workflows with PaperRead's local-first approach and credits the upstream [EasyRead](https://github.com/YuriyLin/PaperRead) foundation.
-- **Core Research Workflow (01–04)**: Interactive explorer covering OpenAlex discovery, Kanban, Must-Read Radar & one-click citation import, Chrome-style tabs, side-by-side bilingual layout, Formula Inspector, auto-cropped figures & side-dock PNG/CSV export, `Ctrl+K` library & local semantic search, Literature Matrix, cross-paper Ask AI with custom prompt templates, and Obsidian `[[WikiLinks]]` / **EPUB 3** e-book export.
-- **Flexible AI Model & MinerU PDF Engine**: Explains offline no-AI mode, local CLI tools (`Antigravity CLI`, `Claude Code`, `Codex CLI`), cloud APIs (`OpenAI`, `Claude`, `Gemini`, `DeepSeek`, `Qwen`), air-gapped local models (`Ollama`, `LM Studio`), plus optional **MinerU** PDF structure parsing (Cloud & Local self-hosted) to accelerate translation and cut LLM token usage.
-- **Architecture, Releases & Community Contribution Guide**: Showcases system layers, major release milestones (`v1.4.2` – `v1.5.6`), verifiable resolved GitHub Issues (`#16`, `#15`, `#7`, `#6`), and `CONTRIBUTING.md` Issue / PR conventions with one-click copyable test commands.
-- **Cross-Platform Install & Local Storage Inspector**: Auto-detects Windows, macOS, Linux, or Docker instructions and lets visitors inspect the open JSON / Markdown / SQLite structure under `~/PaperRead`.
+- **Demo video**: an 82-second recording of the real app in six chapters, with captions in both languages. Phones get a square version (`demo-phone.mp4`). It plays only while visible, and never on its own when the visitor prefers reduced motion.
+- **Feature deck**: fourteen features, one slide each, with real screenshots. Works with the arrow keys, buttons and thumbnails.
+- **AI choices**: no AI, local CLI tools, cloud APIs and local models, plus the optional MinerU engine.
+- **Data and privacy**: what is stored in `~/PaperRead` and when the app goes online.
+- **Install**: picks Windows, macOS or Linux for the visitor, with Docker commands to copy.
+- **FAQ, credits and changelog**, including credit to EasyRead.
 
 ---
 
 ## Tech Stack
 
 - **Framework**: React 19 + TypeScript + Vite 8
-- **Styling**: Tailwind CSS v4 (`@tailwindcss/vite`)
-- **Animation & Icons**: `motion` (`motion/react`) + `lucide-react`
+- **Styling**: Plain CSS in `src/index.css` on top of the Tailwind CSS v4 reset
+- **Icons**: `lucide-react`
 
 ---
 
@@ -69,12 +69,12 @@ This repository includes a ready-to-use GitHub Actions workflow at `.github/work
 
 ```text
 ├── .github/workflows/deploy.yml  # GitHub Pages CI/CD workflow
-├── public/paperread/             # Official PaperRead logos & UI screenshots
+├── public/paperread/             # Logo, demo video (demo/) and slide screenshots (slides/)
 ├── src/
-│   ├── components/               # Section components (Hero, Workflow, AI, Install, etc.)
-│   ├── i18n/translations.ts      # Traditional Chinese & English copy
+│   ├── components/               # Page sections
+│   ├── i18n/content.ts           # Traditional Chinese and English copy, video captions
 │   ├── App.tsx                   # Theme, language, OS detection, page composition
-│   └── index.css                 # Tailwind v4 & Paper Light / Dark theme tokens
+│   └── index.css                 # Theme tokens and styles
 ├── index.html                    # Entry HTML & metadata
 └── vite.config.ts                # Vite configuration with dynamic GitHub Pages base
 ```

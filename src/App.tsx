@@ -1,166 +1,75 @@
-import { useState, useEffect, useCallback } from 'react';
-import { TRANSLATIONS, Lang } from './i18n/translations';
+import { useEffect, useState } from 'react';
+import { CONTENT, Lang, Platform } from './i18n/content';
 import { Navbar } from './components/Navbar';
-import { HeroWorkspace } from './components/HeroWorkspace';
-import { WhyPaperRead } from './components/WhyPaperRead';
-import { CoreWorkflow } from './components/CoreWorkflow';
-import { FlexibleAISupport } from './components/FlexibleAISupport';
-import { EngineeringMilestones } from './components/EngineeringMilestones';
-import { InstallGuide, InstallTab } from './components/InstallGuide';
-import { DataPrivacy } from './components/DataPrivacy';
-import { Footer } from './components/Footer';
+import { Hero } from './components/Hero';
+import { FeatureDeck } from './components/FeatureDeck';
+import { InstallGuide } from './components/InstallGuide';
+import { AiChoices, Closing, Compare, DataFolder, Faq, Footer, More } from './components/InfoSections';
 
-function detectUserOS(): InstallTab {
-  if (typeof navigator === 'undefined') return 'windows';
+const THEME_KEY = 'paperread-theme';
+
+/** The visitor's desktop system, or null on phones and tablets, which have no app to install. */
+function detectDesktop(): Exclude<Platform, 'docker'> | null {
   const ua = navigator.userAgent.toLowerCase();
+  if (/android|iphone|ipad|mobile/.test(ua)) return null;
   if (ua.includes('mac')) return 'macos';
   if (ua.includes('linux')) return 'linux';
   return 'windows';
 }
 
 export default function App() {
-  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
-    try {
-      return localStorage.getItem('paperread-theme') === 'dark' ? 'dark' : 'light';
-    } catch {
-      return 'light';
-    }
-  });
-
+  const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'));
   const [lang, setLang] = useState<Lang>('zh');
-  const [detectedOS] = useState<InstallTab>(() => detectUserOS());
-  const [installTab, setInstallTab] = useState<InstallTab>(() => detectUserOS());
-  const [workflowStep, setWorkflowStep] = useState<'01' | '02' | '03' | '04'>('01');
-  const [toastMsg, setToastMsg] = useState<string | null>(null);
+  const [desktop] = useState(detectDesktop);
+  const [platform, setPlatform] = useState<Platform>(desktop ?? 'windows');
+  const [message, setMessage] = useState('');
 
   useEffect(() => {
-    const root = document.documentElement;
-    if (theme === 'dark') {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
+    document.documentElement.classList.toggle('dark', dark);
     try {
-      localStorage.setItem('paperread-theme', theme);
+      localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light');
     } catch {
-      // Ignore storage failures in restricted contexts
+      // Storage can be blocked; the theme still applies to this visit.
     }
-  }, [theme]);
+  }, [dark]);
 
   useEffect(() => {
     document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : 'en';
   }, [lang]);
 
-  const showToast = useCallback((msg: string) => {
-    setToastMsg(msg);
-  }, []);
-
   useEffect(() => {
-    if (!toastMsg) return;
-    const timer = setTimeout(() => setToastMsg(null), 2400);
+    if (!message) return;
+    const timer = setTimeout(() => setMessage(''), 2400);
     return () => clearTimeout(timer);
-  }, [toastMsg]);
+  }, [message]);
 
-  const handleToggleTheme = () => {
-    setTheme((prev) => {
-      const next = prev === 'light' ? 'dark' : 'light';
-      showToast(
-        next === 'dark'
-          ? lang === 'zh'
-            ? '已切換至深色模式 (Dark Mode)'
-            : 'Switched to Dark Mode'
-          : lang === 'zh'
-          ? '已切換至護眼紙張模式 (Paper Light Mode)'
-          : 'Switched to Paper Light Mode'
-      );
-      return next;
-    });
-  };
-
-  const handleToggleLang = () => {
-    setLang((prev) => {
-      const next: Lang = prev === 'zh' ? 'en' : 'zh';
-      showToast(next === 'zh' ? '已切換為繁體中文介面' : 'Switched interface to English');
-      return next;
-    });
-  };
-
-  const scrollToInstall = (tab: InstallTab) => {
-    setInstallTab(tab);
-    const el = document.getElementById('install');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  const jumpToWorkflowStep = (step: '01' | '02' | '03' | '04') => {
-    setWorkflowStep(step);
-    const el = document.getElementById('workflow');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  const t = TRANSLATIONS[lang];
+  const t = CONTENT[lang];
+  const downloadLabel = t.downloadFor[desktop ?? 'any'];
+  const showDesktop = () => setPlatform(desktop ?? 'windows');
 
   return (
-    <div id="top" className="min-h-screen bg-[var(--bg-page)] text-[var(--text-primary)]">
+    <div id="top">
       <Navbar
-        lang={lang}
         t={t.nav}
-        theme={theme}
-        onToggleTheme={handleToggleTheme}
-        onToggleLang={handleToggleLang}
-        onDownloadClick={() => scrollToInstall(detectedOS)}
+        dark={dark}
+        onToggleTheme={() => setDark(!dark)}
+        onToggleLang={() => setLang(lang === 'zh' ? 'en' : 'zh')}
       />
-
       <main>
-        <HeroWorkspace
-          lang={lang}
-          t={t.hero}
-          onDesktopDownload={() => scrollToInstall(detectedOS)}
-          onDockerDeploy={() => scrollToInstall('docker')}
-          onSelectWorkflowStep={jumpToWorkflowStep}
-        />
-
-        <WhyPaperRead t={t.why} />
-
-        <CoreWorkflow
-          lang={lang}
-          t={t.workflow}
-          activeStepId={workflowStep}
-          onSelectStep={setWorkflowStep}
-          onToast={showToast}
-        />
-
-        <FlexibleAISupport lang={lang} t={t.ai} />
-
-        <EngineeringMilestones t={t.engineering} />
-
-        <InstallGuide
-          lang={lang}
-          t={t.install}
-          activeTab={installTab}
-          detectedOS={detectedOS}
-          onSelectTab={setInstallTab}
-          onToast={showToast}
-        />
-
-        <DataPrivacy lang={lang} t={t.privacy} />
+        <Hero t={t.hero} demo={t.demo} downloadLabel={downloadLabel} onDownload={showDesktop} />
+        <FeatureDeck t={t.features} />
+        <Compare t={t.compare} />
+        <AiChoices t={t.ai} />
+        <DataFolder t={t.data} />
+        <InstallGuide t={t.install} active={platform} onSelect={setPlatform} onMessage={setMessage} />
+        <Faq t={t.faq} />
+        <More t={t.more} />
+        <Closing t={t.close} downloadLabel={downloadLabel} onDownload={showDesktop} />
       </main>
-
       <Footer t={t.footer} />
-
-      {/* Subtle Toast Feedback */}
-      {toastMsg && (
-        <div
-          role="status"
-          aria-live="polite"
-          className="fixed right-6 bottom-6 z-50 rounded-lg border border-[var(--border-strong)] bg-[var(--text-primary)] px-4 py-2.5 text-xs font-semibold text-[var(--bg-page)] shadow-lg"
-        >
-          {toastMsg}
-        </div>
-      )}
+      <div className="message" role="status">
+        {message && <span>{message}</span>}
+      </div>
     </div>
   );
 }

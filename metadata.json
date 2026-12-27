@@ -1,6 +1,6 @@
 {
-  "name": "PaperRead — Local-first AI Research Workspace",
-  "description": "從文獻探索、論文閱讀到知識整理的本機個人研究工作區。整合搜尋、閱讀看板、雙語原頁對照、手寫註記與 Obsidian 知識庫。",
+  "name": "PaperRead",
+  "description": "找到論文、讀懂它，再寫成自己的筆記。PaperRead 是開源的本機研究工作區，搜尋、雙語閱讀、跨論文比較和筆記匯出都在同一個地方，檔案留在你的電腦。",
   "requestFramePermissions": [],
   "majorCapabilities": []
 }
