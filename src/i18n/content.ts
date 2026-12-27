@@ -3,7 +3,8 @@ export type Platform = 'windows' | 'macos' | 'linux' | 'docker';
 
 export const REPO = 'https://github.com/YuriyLin/PaperRead';
 export const RELEASES = `${REPO}/releases`;
-export const VERSION = '1.5.6';
+/** Shown until the latest release has loaded from GitHub, or when GitHub cannot be reached. */
+export const FALLBACK_VERSION = '1.5.6';
 
 export interface Slide {
   id: string;
@@ -74,14 +75,14 @@ export const CHAPTER_SECONDS = [14, 10, 16, 18, 10, 14];
 
 const LINUX_CODE = `chmod +x PaperRead-*.AppImage
 ./PaperRead-*.AppImage`;
-const DOCKER_CODE = `docker pull ghcr.io/yuriylin/paperread:v${VERSION}
+const dockerCode = (version: string) => `docker pull ghcr.io/yuriylin/paperread:v${version}
 docker run -d --name paperread --restart unless-stopped \\
   -p 8765:8765 -v paperread-data:/data/PaperRead \\
-  ghcr.io/yuriylin/paperread:v${VERSION}`;
+  ghcr.io/yuriylin/paperread:v${version}`;
 
 const view = (image: string, label = '') => ({ image, label });
 
-const zh: Content = {
+const zh = (version: string): Content => ({
   nav: {
     label: '主選單',
     links: [
@@ -331,20 +332,20 @@ const zh: Content = {
   },
   install: {
     title: '安裝 PaperRead',
-    lead: `目前版本是 v${VERSION}。桌面版會自動檢查更新。`,
+    lead: `目前版本是 v${version}。桌面版會自動檢查更新。`,
     tabs: '選擇系統',
     platforms: {
       windows: {
         name: 'Windows',
         text: '從 GitHub Releases 下載安裝程式，照著精靈完成安裝，桌面會出現捷徑。',
         action: '下載 Windows 版',
-        note: `PaperRead-Setup-${VERSION}.exe`,
+        note: `PaperRead-Setup-${version}.exe`,
       },
       macos: {
         name: 'macOS',
         text: '適用 Apple Silicon。開啟 DMG 後，把 PaperRead 拖進「應用程式」資料夾。',
         action: '下載 macOS 版',
-        note: `PaperRead-${VERSION}-arm64.dmg`,
+        note: `PaperRead-${version}-arm64.dmg`,
       },
       linux: {
         name: 'Linux',
@@ -356,7 +357,7 @@ const zh: Content = {
       docker: {
         name: 'Docker',
         text: '架在 NAS 或實驗室伺服器上，用瀏覽器開啟 http://localhost:8765。',
-        code: DOCKER_CODE,
+        code: dockerCode(version),
         action: '複製指令',
         note: '也可以使用 docker-compose.yml',
       },
@@ -390,9 +391,9 @@ const zh: Content = {
       { href: `${REPO}/blob/main/CONTRIBUTING.md`, label: '參與貢獻' },
     ],
   },
-};
+});
 
-const en: Content = {
+const en = (version: string): Content => ({
   nav: {
     label: 'Main menu',
     links: [
@@ -642,20 +643,20 @@ const en: Content = {
   },
   install: {
     title: 'Install PaperRead',
-    lead: `The current version is v${VERSION}. The desktop app checks for updates.`,
+    lead: `The current version is v${version}. The desktop app checks for updates.`,
     tabs: 'Choose a system',
     platforms: {
       windows: {
         name: 'Windows',
         text: 'Download the installer from GitHub Releases and follow the steps. A shortcut appears on your desktop.',
         action: 'Download for Windows',
-        note: `PaperRead-Setup-${VERSION}.exe`,
+        note: `PaperRead-Setup-${version}.exe`,
       },
       macos: {
         name: 'macOS',
         text: 'For Apple Silicon. Open the DMG and drag PaperRead into Applications.',
         action: 'Download for macOS',
-        note: `PaperRead-${VERSION}-arm64.dmg`,
+        note: `PaperRead-${version}-arm64.dmg`,
       },
       linux: {
         name: 'Linux',
@@ -667,7 +668,7 @@ const en: Content = {
       docker: {
         name: 'Docker',
         text: 'Run it on a NAS or lab server and open http://localhost:8765 in a browser.',
-        code: DOCKER_CODE,
+        code: dockerCode(version),
         action: 'Copy commands',
         note: 'A docker-compose.yml is also available',
       },
@@ -701,6 +702,6 @@ const en: Content = {
       { href: `${REPO}/blob/main/CONTRIBUTING.md`, label: 'Contributing' },
     ],
   },
-};
+});
 
-export const CONTENT: Record<Lang, Content> = { zh, en };
+export const getContent = (lang: Lang, version: string): Content => (lang === 'zh' ? zh : en)(version);

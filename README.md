@@ -25,6 +25,12 @@ Official introduction website (Single Page Application) for the open-source loca
 
 ---
 
+## New Releases
+
+The version in the header, installer names and Docker commands comes from the latest published PaperRead release, so no change is needed here. `FALLBACK_VERSION` in `src/i18n/content.ts` is only used when GitHub cannot be reached. The short "recent updates" list in the same file is written by hand.
+
+---
+
 ## Local Development
 
 ```bash
@@ -73,6 +79,7 @@ This repository includes a ready-to-use GitHub Actions workflow at `.github/work
 ├── src/
 │   ├── components/               # Page sections
 │   ├── i18n/content.ts           # Traditional Chinese and English copy, video captions
+│   ├── useLatestVersion.ts       # Reads the current version from the latest PaperRead release
 │   ├── App.tsx                   # Theme, language, OS detection, page composition
 │   └── index.css                 # Theme tokens and styles
 ├── index.html                    # Entry HTML & metadata

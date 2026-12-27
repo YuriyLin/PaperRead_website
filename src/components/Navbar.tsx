@@ -6,11 +6,12 @@ import { Brand } from './Brand';
 interface NavbarProps {
   t: Content['nav'];
   dark: boolean;
+  version: string;
   onToggleTheme: () => void;
   onToggleLang: () => void;
 }
 
-export function Navbar({ t, dark, onToggleTheme, onToggleLang }: NavbarProps) {
+export function Navbar({ t, dark, version, onToggleTheme, onToggleLang }: NavbarProps) {
   const menu = useRef<HTMLDialogElement>(null);
   const themeLabel = dark ? t.toLight : t.toDark;
   const closeMenu = () => menu.current?.close();
@@ -19,7 +20,7 @@ export function Navbar({ t, dark, onToggleTheme, onToggleLang }: NavbarProps) {
     <>
       <header>
         <div className="in">
-          <Brand />
+          <Brand version={version} />
           <nav aria-label={t.label}>
             {t.links.map((link) => (
               <a key={link.href} href={link.href}>

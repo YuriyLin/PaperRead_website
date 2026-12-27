@@ -168,6 +168,13 @@ section {
   color: #2d6173;
 }
 
+.app-brand small {
+  margin-left: 8px;
+  font: 500 13px/1 var(--sans);
+  letter-spacing: 0;
+  color: var(--text2);
+}
+
 .dark .app-brand {
   color: #ddd7cb;
 }
@@ -950,7 +957,7 @@ footer .who {
   margin-right: auto;
 }
 
-footer small {
+footer .who > small {
   display: block;
   margin-top: 8px;
   font-size: 14px;
@@ -1036,6 +1043,12 @@ footer a:hover {
   header .in {
     height: 64px;
     gap: 10px;
+  }
+
+  .app-brand small {
+    display: block;
+    margin: 6px 0 0;
+    font-size: 12px;
   }
 
   .tool,

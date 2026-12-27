@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { CONTENT, Lang, Platform } from './i18n/content';
+import { getContent, Lang, Platform } from './i18n/content';
+import { useLatestVersion } from './useLatestVersion';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { FeatureDeck } from './components/FeatureDeck';
@@ -23,6 +24,7 @@ export default function App() {
   const [desktop] = useState(detectDesktop);
   const [platform, setPlatform] = useState<Platform>(desktop ?? 'windows');
   const [message, setMessage] = useState('');
+  const version = useLatestVersion();
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', dark);
@@ -43,7 +45,7 @@ export default function App() {
     return () => clearTimeout(timer);
   }, [message]);
 
-  const t = CONTENT[lang];
+  const t = getContent(lang, version);
   const downloadLabel = t.downloadFor[desktop ?? 'any'];
   const showDesktop = () => setPlatform(desktop ?? 'windows');
 
@@ -52,6 +54,7 @@ export default function App() {
       <Navbar
         t={t.nav}
         dark={dark}
+        version={version}
         onToggleTheme={() => setDark(!dark)}
         onToggleLang={() => setLang(lang === 'zh' ? 'en' : 'zh')}
       />
